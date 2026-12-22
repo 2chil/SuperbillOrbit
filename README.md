@@ -14,7 +14,7 @@ A solo therapist needs an itemized out-of-network **superbill** for a client and
 - **Local provider profile & session presets** — stored in this browser's localStorage only when you press Save (1 provider profile + 3 session presets on Free).
 - **Local case JSON backup** — download / restore a case file you keep on your device. Client details are never saved automatically.
 - **Letter-size vector PDF** — built in the browser with pdf-lib; no watermark, no brand in the document body; printable HTML view (print CSS outputs only the document).
-- **Five static pages** — generator, FAQ (16 Q&As), about, privacy policy, superbill template guide, Good Faith Estimate guide, 404, robots.txt, sitemap.xml.
+- **Static pages** — generator, FAQ (16 Q&As), about, privacy policy, superbill template guide, Good Faith Estimate guide, 404, robots.txt, sitemap.xml.
 
 ## Privacy architecture
 
