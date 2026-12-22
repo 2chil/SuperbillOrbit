@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>About — SuperbillOrbit Local Superbill &amp; GFE Generator</title>
+<meta name="description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<link rel="canonical" href="https://2chil.github.io/SuperbillOrbit/about.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#061012" />
+<meta property="og:site_name" content="SuperbillOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About — SuperbillOrbit Local Superbill &amp; GFE Generator" />
+<meta property="og:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<meta property="og:url" content="https://2chil.github.io/SuperbillOrbit/about.html" />
+<meta property="og:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About — SuperbillOrbit Local Superbill &amp; GFE Generator" />
+<meta name="twitter:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<meta name="twitter:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SuperbillOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05201c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 3v15H7z"/><path d="M10 11h7M10 15h5"/><path d="M4 7v13"/></svg></span>
+      <span>Superbill<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Generator</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#why">Privacy</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="superbill-template.html">Superbill template</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="index.html#tool" class="nav-cta">Make a document</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+<h1>About SuperbillOrbit</h1>
+    <p class="doc-lead">SuperbillOrbit is a free superbill and Good Faith Estimate generator that runs entirely inside your browser — part of the <a href="https://runlocaltools.com/">RunLocalTools</a> family of private, no-upload tools.</p>
+
+    <div class="card" style="margin-top:20px">
+      <strong>Why it exists:</strong> a solo therapist needs two short documents that should take minutes: an itemized superbill for an out-of-network client and a No Surprises Act Good Faith Estimate for a self-pay client. Most tools wrap them in a monthly subscription, an account and cloud storage of client names, birth dates, member IDs and diagnoses. A simple document should not require uploading PHI to a server.
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Out-of-network superbill</strong> — provider and client details, insurance carrier and member ID, repeatable session rows (date of service, CPT, modifier, place of service, ICD-10, charge, paid, balance), automatic totals and a printable Letter-size vector PDF.</li>
+      <li><strong>Good Faith Estimate (No Surprises Act)</strong> — expected items and services with CPT, frequency, session count, unit fee and line total; total expected cost, average per session and estimated plan length; the standard right-to-a-Good-Faith-Estimate notice with the $400 dispute statement.</li>
+      <li><strong>Claim and compliance checks</strong> — NPI Luhn checksum, EIN format, ICD-10 shape, date sanity, duplicate sessions, telehealth modifier 95 hint for POS 02/10, and totals/balance checks.</li>
+      <li><strong>Provider profile &amp; session presets</strong> — saved in this browser only when you press Save. The license title pre-fills from the state (LPCC in California, LMHC in New York, LPC in Texas, and so on) as a helper, with a reminder to verify with your state board.</li>
+      <li><strong>Local case backup</strong> — download a JSON file to keep a case on your device and restore it later. Client details are otherwise never saved.</li>
+      <li><strong>Clean PDF &amp; print</strong> — Letter 8.5 × 11 in, built on your device with pdf-lib; no watermark, no brand on the document body.</li>
+    </ul>
+
+    <h2>How it stays private</h2>
+    <p>There is no backend. All text, numbers, totals and PDFs are processed in the tab you have open. Nothing is sent to a server, and there is no analytics or advertising script. The page's Content-Security-Policy blocks fetch/XHR connections. Only two optional localStorage keys are ever written (a provider profile and session presets), and only when you click Save. Client data stays in memory until the tab closes, unless you export a JSON backup yourself. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
+
+    <h2>Honest limits</h2>
+    <ul>
+      <li>SuperbillOrbit is <strong>not legal or medical billing advice</strong> and is <strong>not a HIPAA compliance certification</strong>. It does not sign business associate agreements (BAAs) and is not a covered entity.</li>
+      <li>It generates documents only. It does not submit claims to insurers or clearinghouses, send email, or contact anyone.</li>
+      <li>CPT code presets use short plain-language helper labels; official CPT descriptors are owned by the American Medical Association. Verify the exact code and payer requirements independently.</li>
+      <li>No Surprises Act timing and content rules are summarized for convenience. Verify current federal requirements before relying on a Good Faith Estimate.</li>
+      <li>Your work is not saved automatically. Download the case JSON or PDF before closing the tab.</li>
+    </ul>
+
+    <h2>Open-source components</h2>
+    <p>Built with <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a> (MIT), served from this site itself. Full notice is in <a href="THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>. The rest of the code is plain HTML, CSS and JavaScript in this repository.</p>
+
+    <p style="margin-top:26px"><a class="btn-primary" href="index.html#tool">Open the generator</a></p>
+    <p style="margin-top:18px" class="small">Guides: <a href="superbill-template.html">Superbill template</a> · <a href="good-faith-estimate-generator.html">Good Faith Estimate generator</a> · <a href="faq.html">FAQ</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>SuperbillOrbit</strong> · Free local superbill &amp; Good Faith Estimate generator for US mental health clinicians — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Make a document</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently. CPT® is a registered trademark of the American Medical Association. ICD-10-CM is maintained by CDC/NCHS. SuperbillOrbit is not a covered entity and does not provide a BAA.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

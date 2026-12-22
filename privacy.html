@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>Privacy Policy — SuperbillOrbit</title>
+<meta name="description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<link rel="canonical" href="https://2chil.github.io/SuperbillOrbit/privacy.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#061012" />
+<meta property="og:site_name" content="SuperbillOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Privacy Policy — SuperbillOrbit" />
+<meta property="og:description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<meta property="og:url" content="https://2chil.github.io/SuperbillOrbit/privacy.html" />
+<meta property="og:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy Policy — SuperbillOrbit" />
+<meta name="twitter:description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<meta name="twitter:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SuperbillOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05201c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 3v15H7z"/><path d="M10 11h7M10 15h5"/><path d="M4 7v13"/></svg></span>
+      <span>Superbill<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Generator</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#why">Privacy</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="superbill-template.html">Superbill template</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="index.html#tool" class="nav-cta">Make a document</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+<h1>Privacy policy</h1>
+    <p class="doc-lead">Effective date: December 23, 2026. SuperbillOrbit is a static, browser-only document tool. This page explains exactly what happens to the information you type.</p>
+
+    <div class="card" id="data" style="margin-top:20px">
+      <strong>The short version:</strong> SuperbillOrbit does not collect, transmit, or store the information you enter. There is no account, no analytics, no cookie, no advertising script and no third-party request. Everything you type stays in the browser tab on your device.
+    </div>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><strong>Form data (client, sessions, GFE):</strong> held in the tab's memory only. It is never sent anywhere and is not written to localStorage. Closing or reloading the tab clears it.</li>
+      <li><strong>Provider profile &amp; session presets (optional):</strong> if you press <em>Save profile on this device</em> or save a session preset, the tool writes two localStorage keys on this site's origin: <code>superbillorbit_provider_v1</code> (provider name, credentials, NPI, EIN, license, contact details) and <code>superbillorbit_presets_v1</code> (up to 3 CPT/modifier/POS/fee presets on the free plan). These never include client data.</li>
+      <li><strong>Downloads:</strong> PDFs and case JSON backups are generated in your browser and saved wherever your browser saves downloads. A case JSON contains client information if you filled it in — store and delete it securely.</li>
+      <li><strong>Print:</strong> the Print button calls your browser's own print dialog. It does not send anything to us.</li>
+    </ul>
+
+    <h2>What leaves your device</h2>
+    <p><strong>Nothing you type.</strong> The page sends a Content-Security-Policy with <code>connect-src 'none'</code>, which blocks fetch, XMLHttpRequest, beacons and WebSocket connections from the page. All scripts (including pdf-lib) and styles are served from this site itself; there are no external fonts, CDNs, analytics or ads.</p>
+    <p>The site is hosted as static files on GitHub Pages. When your browser loads the page, GitHub (the hosting provider) receives the standard HTTP request information any web host sees — such as IP address, user agent and the requested file path. That is a feature of static web hosting and does not include the contents of the form, which never leaves your browser. After the page has loaded, the tool works without a network connection.</p>
+
+    <h2 id="local-storage">Local storage and how to remove it</h2>
+    <ul>
+      <li><code>superbillorbit_provider_v1</code> — removed by the <em>Remove saved</em> button on the main page, or by clearing site data for this site in your browser settings.</li>
+      <li><code>superbillorbit_presets_v1</code> — removed by the × next to each preset, or by clearing site data.</li>
+      <li>No cookies are set. No session or device identifiers are created.</li>
+    </ul>
+
+    <h2 id="cookies">Cookies, analytics and advertising</h2>
+    <p>SuperbillOrbit uses <strong>no cookies</strong>, <strong>no web analytics</strong> (no Google Analytics, no pixel), and <strong>no advertising scripts</strong>. There is no consent banner because there is nothing to consent to. We cannot see who uses the tool or what documents are made.</p>
+
+    <h2 id="hipaa">HIPAA and professional responsibilities</h2>
+    <p>SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not enter into a business associate agreement (BAA). This policy is not a HIPAA compliance certification. Because the tool does not receive, transmit or store PHI, nothing is sent to us; still, you remain responsible for your own HIPAA safeguards — for example using a trusted, locked device and browser profile, avoiding shared computers, and storing downloaded PDFs and JSON backups securely.</p>
+
+    <h2 id="backup">Backups and third parties</h2>
+    <p>Case JSON files and PDFs are created locally by your browser. If you later choose to send them by email, upload them to a portal, or store them in a cloud drive, that is a separate action taken by you with your own provider and its privacy terms. SuperbillOrbit has no integration with any of them.</p>
+
+    <h2>Children</h2>
+    <p>The tool is intended for licensed and practicing clinicians and their administrative work. It does not knowingly collect personal information from anyone, including children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with an updated effective date. Because the tool collects no data, any future change that would add collection would be announced here before it took effect.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>SuperbillOrbit is provided by the RunLocalTools project. For questions, use the contact details on <a href="https://runlocaltools.com/">runlocaltools.com</a>. Please do not send client health information by email.</p>
+
+    <p style="margin-top:26px"><a class="btn-primary" href="index.html#tool">Back to the generator</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>SuperbillOrbit</strong> · Free local superbill &amp; Good Faith Estimate generator for US mental health clinicians — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Make a document</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently. CPT® is a registered trademark of the American Medical Association. ICD-10-CM is maintained by CDC/NCHS. SuperbillOrbit is not a covered entity and does not provide a BAA.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

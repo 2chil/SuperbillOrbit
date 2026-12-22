@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>Good Faith Estimate (GFE) Generator for Therapists — No Surprises Act | SuperbillOrbit</title>
+<meta name="description" content="Free Good Faith Estimate generator for therapists and self-pay clients: expected services, sessions, fees, total cost and the standard No Surprises Act notice. 100% local, no upload." />
+<link rel="canonical" href="https://2chil.github.io/SuperbillOrbit/good-faith-estimate-generator.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#061012" />
+<meta property="og:site_name" content="SuperbillOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Good Faith Estimate (GFE) Generator for Therapists — No Surprises Act | SuperbillOrbit" />
+<meta property="og:description" content="Free Good Faith Estimate generator for therapists and self-pay clients: expected services, sessions, fees, total cost and the standard No Surprises Act notice. 100% local, no upload." />
+<meta property="og:url" content="https://2chil.github.io/SuperbillOrbit/good-faith-estimate-generator.html" />
+<meta property="og:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Good Faith Estimate (GFE) Generator for Therapists — No Surprises Act | SuperbillOrbit" />
+<meta name="twitter:description" content="Free Good Faith Estimate generator for therapists and self-pay clients: expected services, sessions, fees, total cost and the standard No Surprises Act notice. 100% local, no upload." />
+<meta name="twitter:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who must receive a Good Faith Estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "People who are uninsured or who choose not to use insurance for their care. Providers generally must give a written Good Faith Estimate of expected charges when care is scheduled at least 3 business days in advance, or when the client asks. Emergency care is excluded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should the Good Faith Estimate be given?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard notice says the estimate should be given in writing at least 1 business day before a scheduled service. CMS also describes timing for care scheduled with less notice and for estimates requested later. Verify the current timing rule for your situation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the final bill is $400 more than the estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The client can dispute the bill through the federal independent dispute resolution process. CMS says a dispute must generally be started within 120 days of getting the initial bill, and an independent third party reviews it. The written Good Faith Estimate is needed to use that process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SuperbillOrbit's GFE include the required notice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The generated GFE PDF includes the standard \"Right to a Good Faith Estimate\" notice language — the right to an estimate, the $400 dispute statement, the advice to save a copy, and www.cms.gov/nosurprises / 1-800-985-3059 — plus the disclaimers that the estimate is not a contract and may not include unexpected costs."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SuperbillOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05201c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 3v15H7z"/><path d="M10 11h7M10 15h5"/><path d="M4 7v13"/></svg></span>
+      <span>Superbill<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Generator</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#why">Privacy</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="superbill-template.html">Superbill template</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="index.html#tool" class="nav-cta">Make a document</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+<p class="small" style="margin-bottom:6px"><a href="index.html">SuperbillOrbit</a> / Guides / Good Faith Estimate</p>
+    <h1>Good Faith Estimate generator for therapists</h1>
+    <p class="doc-lead">A Good Faith Estimate (GFE) is a written estimate of the expected cost of care for an uninsured or self-pay client under the No Surprises Act. SuperbillOrbit builds one in your browser — with expected sessions, unit fees, frequency, diagnosis code, total expected cost and the standard right-to-a-GFE notice — and downloads a clean Letter-size PDF.</p>
+    <p style="margin-top:16px"><a class="btn-primary" href="index.html#tool">Open the GFE generator →</a> <a class="btn-secondary" href="index.html#tool">Switch to the GFE tab in the tool</a></p>
+
+    <h2>Who needs a Good Faith Estimate</h2>
+    <ul>
+      <li>Clients who are <strong>uninsured</strong> or who <strong>choose not to use insurance</strong> for the service.</li>
+      <li>Usually when care is <strong>scheduled at least 3 business days in advance</strong>, or when the client <strong>asks</strong> for an estimate.</li>
+      <li>Emergency care is excluded.</li>
+    </ul>
+    <p>Check the current timing and delivery rules (including the notice that the estimate should be given at least 1 business day before a scheduled service) before you rely on any summary.</p>
+
+    <h2>What a Good Faith Estimate should include</h2>
+    <ol>
+      <li>A <strong>plain-language description</strong> of the expected items or services — for example, "Individual psychotherapy, 60 minutes, weekly for 12 sessions".</li>
+      <li>The <strong>expected diagnosis code</strong> if one has been assigned (ICD-10-CM).</li>
+      <li><strong>Expected charges</strong> for each item or service, with the number of sessions and unit fee.</li>
+      <li>The <strong>total expected cost</strong>.</li>
+      <li>The standard <strong>"Your Right to a Good Faith Estimate" notice</strong>, including the $400 dispute right, www.cms.gov/nosurprises and 1-800-985-3059, and the disclaimers that the estimate is not a contract and does not include unknown costs.</li>
+    </ol>
+
+    <h2>Example: a year of weekly therapy</h2>
+    <div class="card">
+      <ul style="margin:0">
+        <li>Diagnostic evaluation (intake, 90791) — 1 session × $200 = <strong>$200</strong></li>
+        <li>Individual psychotherapy, 60 minutes (90837), weekly — 12 sessions × $160 = <strong>$1,920</strong></li>
+        <li><strong>Total expected cost: $2,120</strong> · 13 sessions · average $163.08 per session · about 12 weeks</li>
+      </ul>
+    </div>
+    <p>Enter your own numbers in the tool and the total, average per session and estimated plan length update as you type.</p>
+
+    <h2>Build the GFE in your browser</h2>
+    <ol>
+      <li>Open the <a href="index.html#tool">generator</a> and choose the <strong>Good Faith Estimate (GFE)</strong> tab.</li>
+      <li>Fill your provider profile and the client's details, then add each expected service with CPT, number of sessions, unit fee and frequency.</li>
+      <li>Check the live total and the GFE checks, then download the PDF or print. The required notice is already included.</li>
+    </ol>
+    <p>The tool runs 100% in your browser: no upload, no account, no tracking scripts. Client details are not saved automatically.</p>
+
+    <h2>Good Faith Estimate FAQ</h2>
+        <div class="qa-block"><h3>Who must receive a Good Faith Estimate?</h3><p>People who are uninsured or who choose not to use insurance for their care. Providers generally must give a written Good Faith Estimate of expected charges when care is scheduled at least 3 business days in advance, or when the client asks. Emergency care is excluded.</p></div>
+    <div class="qa-block"><h3>When should the Good Faith Estimate be given?</h3><p>The standard notice says the estimate should be given in writing at least 1 business day before a scheduled service. CMS also describes timing for care scheduled with less notice and for estimates requested later. Verify the current timing rule for your situation.</p></div>
+    <div class="qa-block"><h3>What happens if the final bill is $400 more than the estimate?</h3><p>The client can dispute the bill through the federal independent dispute resolution process. CMS says a dispute must generally be started within 120 days of getting the initial bill, and an independent third party reviews it. The written Good Faith Estimate is needed to use that process.</p></div>
+    <div class="qa-block"><h3>Does SuperbillOrbit&#x27;s GFE include the required notice?</h3><p>Yes. The generated GFE PDF includes the standard &quot;Right to a Good Faith Estimate&quot; notice language — the right to an estimate, the $400 dispute statement, the advice to save a copy, and www.cms.gov/nosurprises / 1-800-985-3059 — plus the disclaimers that the estimate is not a contract and may not include unexpected costs.</p></div>
+    <p style="margin-top:22px"><a class="btn-primary" href="index.html#tool">Create a Good Faith Estimate PDF</a> &nbsp; <a class="btn-secondary" href="superbill-template.html">Superbill template guide</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>SuperbillOrbit</strong> · Free local superbill &amp; Good Faith Estimate generator for US mental health clinicians — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Make a document</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently. CPT® is a registered trademark of the American Medical Association. ICD-10-CM is maintained by CDC/NCHS. SuperbillOrbit is not a covered entity and does not provide a BAA.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

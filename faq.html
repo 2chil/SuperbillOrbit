@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>FAQ — SuperbillOrbit Local Superbill &amp; Good Faith Estimate Generator</title>
+<meta name="description" content="Answers about SuperbillOrbit: privacy, HIPAA and BAAs, superbill fields, Good Faith Estimate rules, CPT and ICD-10 notes, the $400 dispute right, Pro and browser storage." />
+<link rel="canonical" href="https://2chil.github.io/SuperbillOrbit/faq.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#061012" />
+<meta property="og:site_name" content="SuperbillOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FAQ — SuperbillOrbit Local Superbill &amp; Good Faith Estimate Generator" />
+<meta property="og:description" content="Answers about SuperbillOrbit: privacy, HIPAA and BAAs, superbill fields, Good Faith Estimate rules, CPT and ICD-10 notes, the $400 dispute right, Pro and browser storage." />
+<meta property="og:url" content="https://2chil.github.io/SuperbillOrbit/faq.html" />
+<meta property="og:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FAQ — SuperbillOrbit Local Superbill &amp; Good Faith Estimate Generator" />
+<meta name="twitter:description" content="Answers about SuperbillOrbit: privacy, HIPAA and BAAs, superbill fields, Good Faith Estimate rules, CPT and ICD-10 notes, the $400 dispute right, Pro and browser storage." />
+<meta name="twitter:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is SuperbillOrbit really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free generator is fully functional: unlimited superbills and Good Faith Estimates, clean Letter-size vector PDFs with no watermark, no account and no upload. A Pro plan ($19 one-time, planned) will add convenience features such as unlimited saved profiles and presets, clinic logo, custom footer and a multi-client batch ZIP. The free tool is not going away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SuperbillOrbit upload or store my client's information?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no analytics and no advertising script. Client details live only in the tab's memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser's localStorage only when you explicitly press Save."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SuperbillOrbit HIPAA compliant? Do you sign a BAA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not sign business associate agreements (BAAs). Because the tool receives, transmits and stores no data, there is no client PHI sent anywhere. We do not claim HIPAA compliance certification. Keeping your device, browser profile and downloaded files secure remains your responsibility under HIPAA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I verify that nothing is uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open your browser DevTools (F12) → Network, fill in the form and download a PDF: only files from this site are requested, and no request contains your form data. The page also sends a Content-Security-Policy that blocks fetch, XHR and beacon connections (connect-src 'none'). After the page has loaded you can disconnect from the internet and the tool still works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should an out-of-network superbill include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Provider name, credentials, NPI, tax ID/EIN, license and contact details; client name, date of birth, insurance carrier, member ID and group number if any; and for every session the date of service, CPT code, modifier, place of service, ICD-10 diagnosis code, charge, amount paid and balance. The tool calculates totals and the balance and flags common gaps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a superbill the same as submitting an insurance claim (CMS-1500)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A superbill is an itemized statement a clinician gives a client who pays out of network or out of pocket, so the client can request reimbursement from their health plan. It does not submit a claim to an insurer or clearinghouse. Ask the client's plan what it needs attached to the claim form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who needs a Good Faith Estimate (GFE)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Uninsured and self-pay clients. Under the No Surprises Act, providers generally must give a written Good Faith Estimate of expected charges when care is scheduled at least 3 business days in advance, or when the client asks. The standard notice says the estimate should be given in writing at least 1 business day before a scheduled service. Emergency care is excluded. Verify the timing rules that apply to your practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What must a Good Faith Estimate include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A plain-language description of the expected items or services, the expected diagnosis code if known, expected charges for each item or service, the total expected cost, and the standard \"Right to a Good Faith Estimate\" notice (including the $400 dispute right and www.cms.gov/nosurprises / 1-800-985-3059). SuperbillOrbit's GFE PDF includes each of these."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the $400 rule mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If a client receives a bill from a provider that is at least $400 more than that provider's Good Faith Estimate, the client can dispute the bill through the federal independent dispute resolution process. CMS says a dispute must generally be started within 120 days of receiving the initial bill. SuperbillOrbit generates the estimate document; it does not submit disputes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the CPT presets and ICD-10 descriptions official?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CPT presets are common code numbers paired with short plain-language helper labels written for this tool — not AMA CPT descriptors. CPT® is a registered trademark of the American Medical Association; confirm the exact code and description for the payer. ICD-10-CM is maintained by CDC/NCHS and a small public subset of common mental health descriptions is bundled as a typing aid. Verify the code the payer expects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the claim and compliance checks do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They flag empty required fields, an invalid NPI checksum (10-digit Luhn), an EIN that is not XX-XXXXXXX, ICD-10 codes that do not look right, dates of service before the client's date of birth, duplicate date + CPT + place-of-service rows, a missing modifier 95 (or 93) hint for telehealth POS 02/10, and totals or a negative balance. They are helpers, not a guarantee that a claim will be paid."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone or offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The layout is responsive with an Edit / Preview switch on small screens. All libraries and data are bundled locally, so after the page loads no network connection is needed. PDF download and printing work in modern mobile browsers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What will SuperbillOrbit Pro include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A $19 one-time plan (planned, not on sale yet): unlimited saved provider profiles and session presets, a monthly batch ZIP with one superbill PDF per client from a local list, clinic logo, custom footer / letterhead text, and priority email support. Checkout is being set up on Gumroad; today there is nothing to buy and no email form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the browser store on this device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only two optional localStorage keys, and only after you press Save: superbillorbit_provider_v1 (the provider profile) and superbillorbit_presets_v1 (up to 3 session presets on the free plan). Client names, dates of birth, member IDs, diagnoses and session details are never written to localStorage. Remove the saved profile with the Remove saved button; clearing site data in your browser removes both keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you use cookies, analytics or advertising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There are no cookies, no web beacons, no Google Analytics, no advertising scripts and no third-party requests. Fonts use the system font stack and pdf-lib is served from this site itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limits and disclaimers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SuperbillOrbit is not legal or medical billing advice and is not a HIPAA compliance certification. Verify codes, payer requirements and No Surprises Act requirements independently. It does not submit claims, does not contact insurers, does not sign BAAs and does not guarantee reimbursement. You and your practice remain responsible for the accuracy of every document you give a client."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SuperbillOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05201c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 3v15H7z"/><path d="M10 11h7M10 15h5"/><path d="M4 7v13"/></svg></span>
+      <span>Superbill<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html#tool">Generator</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#why">Privacy</a>
+      <a href="index.html#pro">Pro</a>
+      <a href="superbill-template.html">Superbill template</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="index.html#tool" class="nav-cta">Make a document</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="container-narrow">
+<h1>Frequently asked questions</h1>
+    <p class="doc-lead">Everything about SuperbillOrbit's privacy model, the documents it makes, and what the No Surprises Act Good Faith Estimate includes. Also see the <a href="privacy.html">privacy policy</a> and <a href="about.html">about page</a>.</p>
+    <div class="qa-block"><h2>Is SuperbillOrbit really free?</h2><p>Yes. The free generator is fully functional: unlimited superbills and Good Faith Estimates, clean Letter-size vector PDFs with no watermark, no account and no upload. A Pro plan ($19 one-time, planned) will add convenience features such as unlimited saved profiles and presets, clinic logo, custom footer and a multi-client batch ZIP. The free tool is not going away.</p></div>
+    <div class="qa-block"><h2>Does SuperbillOrbit upload or store my client&#x27;s information?</h2><p>No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no analytics and no advertising script. Client details live only in the tab&#x27;s memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser&#x27;s localStorage only when you explicitly press Save.</p></div>
+    <div class="qa-block"><h2>Is SuperbillOrbit HIPAA compliant? Do you sign a BAA?</h2><p>SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not sign business associate agreements (BAAs). Because the tool receives, transmits and stores no data, there is no client PHI sent anywhere. We do not claim HIPAA compliance certification. Keeping your device, browser profile and downloaded files secure remains your responsibility under HIPAA.</p></div>
+    <div class="qa-block"><h2>How can I verify that nothing is uploaded?</h2><p>Open your browser DevTools (F12) → Network, fill in the form and download a PDF: only files from this site are requested, and no request contains your form data. The page also sends a Content-Security-Policy that blocks fetch, XHR and beacon connections (connect-src &#x27;none&#x27;). After the page has loaded you can disconnect from the internet and the tool still works.</p></div>
+    <div class="qa-block"><h2>What should an out-of-network superbill include?</h2><p>Provider name, credentials, NPI, tax ID/EIN, license and contact details; client name, date of birth, insurance carrier, member ID and group number if any; and for every session the date of service, CPT code, modifier, place of service, ICD-10 diagnosis code, charge, amount paid and balance. The tool calculates totals and the balance and flags common gaps.</p></div>
+    <div class="qa-block"><h2>Is a superbill the same as submitting an insurance claim (CMS-1500)?</h2><p>No. A superbill is an itemized statement a clinician gives a client who pays out of network or out of pocket, so the client can request reimbursement from their health plan. It does not submit a claim to an insurer or clearinghouse. Ask the client&#x27;s plan what it needs attached to the claim form.</p></div>
+    <div class="qa-block"><h2>Who needs a Good Faith Estimate (GFE)?</h2><p>Uninsured and self-pay clients. Under the No Surprises Act, providers generally must give a written Good Faith Estimate of expected charges when care is scheduled at least 3 business days in advance, or when the client asks. The standard notice says the estimate should be given in writing at least 1 business day before a scheduled service. Emergency care is excluded. Verify the timing rules that apply to your practice.</p></div>
+    <div class="qa-block"><h2>What must a Good Faith Estimate include?</h2><p>A plain-language description of the expected items or services, the expected diagnosis code if known, expected charges for each item or service, the total expected cost, and the standard &quot;Right to a Good Faith Estimate&quot; notice (including the $400 dispute right and www.cms.gov/nosurprises / 1-800-985-3059). SuperbillOrbit&#x27;s GFE PDF includes each of these.</p></div>
+    <div class="qa-block"><h2>What does the $400 rule mean?</h2><p>If a client receives a bill from a provider that is at least $400 more than that provider&#x27;s Good Faith Estimate, the client can dispute the bill through the federal independent dispute resolution process. CMS says a dispute must generally be started within 120 days of receiving the initial bill. SuperbillOrbit generates the estimate document; it does not submit disputes.</p></div>
+    <div class="qa-block"><h2>Are the CPT presets and ICD-10 descriptions official?</h2><p>CPT presets are common code numbers paired with short plain-language helper labels written for this tool — not AMA CPT descriptors. CPT® is a registered trademark of the American Medical Association; confirm the exact code and description for the payer. ICD-10-CM is maintained by CDC/NCHS and a small public subset of common mental health descriptions is bundled as a typing aid. Verify the code the payer expects.</p></div>
+    <div class="qa-block"><h2>What do the claim and compliance checks do?</h2><p>They flag empty required fields, an invalid NPI checksum (10-digit Luhn), an EIN that is not XX-XXXXXXX, ICD-10 codes that do not look right, dates of service before the client&#x27;s date of birth, duplicate date + CPT + place-of-service rows, a missing modifier 95 (or 93) hint for telehealth POS 02/10, and totals or a negative balance. They are helpers, not a guarantee that a claim will be paid.</p></div>
+    <div class="qa-block"><h2>Does it work on a phone or offline?</h2><p>Yes. The layout is responsive with an Edit / Preview switch on small screens. All libraries and data are bundled locally, so after the page loads no network connection is needed. PDF download and printing work in modern mobile browsers.</p></div>
+    <div class="qa-block"><h2>What will SuperbillOrbit Pro include?</h2><p>A $19 one-time plan (planned, not on sale yet): unlimited saved provider profiles and session presets, a monthly batch ZIP with one superbill PDF per client from a local list, clinic logo, custom footer / letterhead text, and priority email support. Checkout is being set up on Gumroad; today there is nothing to buy and no email form.</p></div>
+    <div class="qa-block"><h2>What does the browser store on this device?</h2><p>Only two optional localStorage keys, and only after you press Save: superbillorbit_provider_v1 (the provider profile) and superbillorbit_presets_v1 (up to 3 session presets on the free plan). Client names, dates of birth, member IDs, diagnoses and session details are never written to localStorage. Remove the saved profile with the Remove saved button; clearing site data in your browser removes both keys.</p></div>
+    <div class="qa-block"><h2>Do you use cookies, analytics or advertising?</h2><p>No. There are no cookies, no web beacons, no Google Analytics, no advertising scripts and no third-party requests. Fonts use the system font stack and pdf-lib is served from this site itself.</p></div>
+    <div class="qa-block"><h2>What are the limits and disclaimers?</h2><p>SuperbillOrbit is not legal or medical billing advice and is not a HIPAA compliance certification. Verify codes, payer requirements and No Surprises Act requirements independently. It does not submit claims, does not contact insurers, does not sign BAAs and does not guarantee reimbursement. You and your practice remain responsible for the accuracy of every document you give a client.</p></div>
+    <p style="margin-top:26px"><a class="btn-primary" href="index.html#tool">Make a superbill or GFE</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>SuperbillOrbit</strong> · Free local superbill &amp; Good Faith Estimate generator for US mental health clinicians — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="index.html#tool">Make a document</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently. CPT® is a registered trademark of the American Medical Association. ICD-10-CM is maintained by CDC/NCHS. SuperbillOrbit is not a covered entity and does not provide a BAA.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

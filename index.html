@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<title>SuperbillOrbit — Free Superbill &amp; Good Faith Estimate Generator (100% Local, No Upload)</title>
+<meta name="description" content="Create a superbill and Good Faith Estimate (GFE) in your browser. Built for US mental health clinicians — no upload, no account, no tracking." />
+<link rel="canonical" href="https://2chil.github.io/SuperbillOrbit/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#061012" />
+<meta property="og:site_name" content="SuperbillOrbit" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SuperbillOrbit — Free Local Superbill &amp; Good Faith Estimate Generator" />
+<meta property="og:description" content="Make a clean superbill and No Surprises Act Good Faith Estimate in your browser. No upload, no account, no tracking — client PHI stays on your device." />
+<meta property="og:url" content="https://2chil.github.io/SuperbillOrbit/" />
+<meta property="og:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="SuperbillOrbit — local superbill and Good Faith Estimate generator for mental health clinicians" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="SuperbillOrbit — Free Local Superbill &amp; GFE Generator" />
+<meta name="twitter:description" content="Superbill and Good Faith Estimate generator that runs 100% in your browser. No upload, no watermark, no account." />
+<meta name="twitter:image" content="https://2chil.github.io/SuperbillOrbit/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://2chil.github.io/SuperbillOrbit/#website",
+      "name": "SuperbillOrbit",
+      "url": "https://2chil.github.io/SuperbillOrbit/",
+      "description": "Free in-browser superbill and Good Faith Estimate generator for US mental health clinicians — nothing is uploaded."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "SuperbillOrbit — Local Superbill & Good Faith Estimate Generator",
+      "url": "https://2chil.github.io/SuperbillOrbit/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
+      "offers": [
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" }
+      ],
+      "featureList": [
+        "Out-of-network superbill generator with session line items, CPT code presets, ICD-10 diagnosis, modifier, place of service, charge, paid and balance",
+        "Good Faith Estimate (No Surprises Act) generator with expected sessions, unit fee, frequency, diagnosis code and total expected cost",
+        "Automatic totals and claim checks (NPI checksum, EIN format, telehealth modifier 95, ICD-10 format, duplicate sessions)",
+        "Letter-size vector PDF download built locally with pdf-lib — no watermark, no server upload",
+        "Printable document view",
+        "Local provider profile and session preset storage (explicit only); client details are volatile unless you export a local JSON backup",
+        "100% browser-local processing: no account, no upload, no tracking or analytics scripts"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://2chil.github.io/SuperbillOrbit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SuperbillOrbit upload client information?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. There is no server, no account, no upload, and no analytics or advertising script. You can confirm it in your browser's DevTools Network panel — only files from this site are requested." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SuperbillOrbit HIPAA compliant?",
+          "acceptedAnswer": { "@type": "Answer", "text": "SuperbillOrbit is a local document generator, not a covered entity, and it does not sign business associate agreements. Because the tool receives, transmits and stores no data, nothing leaves your device. You remain responsible for your own HIPAA obligations, such as device security and access controls. Nothing here is a legal or compliance certification." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a superbill?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A superbill is an itemized statement a clinician gives a client who pays out of network or out of pocket so the client can request reimbursement from their insurer. It usually lists the provider's NPI and tax ID, the client and insurance details, dates of service, CPT codes, ICD-10 diagnosis codes, charges, amounts paid and balance." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who needs a Good Faith Estimate?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Under the No Surprises Act, providers must give an uninsured or self-pay client a written Good Faith Estimate of expected charges, usually when care is scheduled at least 3 business days in advance or when the client asks. The estimate lists expected items or services, diagnosis code if known, and the total expected cost, plus the standard right-to-a-GFE notice." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SuperbillOrbit free, and is there a watermark?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, the free tool is fully functional: unlimited superbills and GFEs, clean Letter-size vector PDFs with no watermark, no account and no upload. A one-time Pro plan ($19, planned) will add convenience features such as unlimited saved presets, clinic logo, custom footer and multi-client batch ZIP." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this legal, medical billing or coding advice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. SuperbillOrbit is not legal or medical billing advice and is not a HIPAA compliance certification. Code presets are helpers only. Verify codes, payer requirements and No Surprises Act requirements independently." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SuperbillOrbit home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#05201c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l3 3v15H7z"/><path d="M10 11h7M10 15h5"/><path d="M4 7v13"/></svg></span>
+      <span>Superbill<em>Orbit</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#tool">Generator</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Privacy</a>
+      <a href="#pro">Pro</a>
+      <a href="superbill-template.html">Superbill template</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="#tool" class="nav-cta">Make a document</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span>For US mental health clinicians · Out-of-network &amp; self-pay</span>
+      <h1>Superbills and Good Faith Estimates that <span class="grad">never leave your browser</span>.</h1>
+      <p class="lead">Make a clean, itemized <strong>superbill</strong> for out-of-network reimbursement and a No Surprises Act <strong>Good Faith Estimate (GFE)</strong> for self-pay clients — with CPT &amp; ICD-10 fields, automatic totals, claim checks, and a Letter-size vector PDF. No account, no subscription, no upload, no tracking scripts.</p>
+      <div class="trust-row">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>100% client-side</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>0 uploads · 0 servers</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>0 analytics &amp; ad scripts</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>No watermark</span>
+      </div>
+      <div class="privacy-strip" style="margin-top:14px;">
+        <span><strong>Your client's PHI stays on this device.</strong> Nothing is sent anywhere. Client details are never saved automatically — only a provider profile or presets you choose to save stay in this browser.</span>
+        <a href="privacy.html" class="small">Read the privacy policy →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" id="tool">
+    <div class="container">
+      <div class="tool-shell">
+        <div class="builder-toolbar">
+          <div class="doc-types" role="group" aria-label="Document type">
+            <button type="button" class="doc-type-btn" id="tabSuperbill" data-tab="superbill" aria-pressed="true">Superbill</button>
+            <button type="button" class="doc-type-btn" id="tabGfe" data-tab="gfe" aria-pressed="false">Good Faith Estimate (GFE)</button>
+          </div>
+          <div class="builder-actions">
+            <span class="chip" style="border-color:rgba(52,211,153,.35)">● No data leaves this tab</span>
+          </div>
+        </div>
+
+        <div class="mobile-tabs" role="tablist" aria-label="Editor or preview">
+          <button type="button" class="mobile-tab active" id="mtabEdit" data-view="edit">Edit details</button>
+          <button type="button" class="mobile-tab" id="mtabPreview" data-view="preview">Preview &amp; PDF</button>
+        </div>
+
+        <div class="workspace" id="workspace" data-view="edit">
+          <!-- ============ FORM PANEL ============ -->
+          <div class="form-panel">
+
+            <!-- Provider profile (shared) -->
+            <section class="panel-block" id="providerBlock">
+              <div class="block-head">
+                <h2>1 · Provider profile</h2>
+                <div class="inline-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="saveProviderBtn">Save profile on this device</button>
+                  <button type="button" class="btn-ghost btn-sm" id="clearProviderBtn">Remove saved</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <label class="field"><span>Provider name *</span><input id="provName" autocomplete="off" placeholder="Dr. Maya R. Chen" /></label>
+                <label class="field"><span>Credentials</span><input id="provCredentials" autocomplete="off" placeholder="PsyD, LPCC" /></label>
+                <label class="field"><span>Practice / clinic name</span><input id="provPractice" autocomplete="off" placeholder="Riverbend Therapy" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field"><span>NPI (10 digits)</span><input id="provNpi" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="1234567893" /></label>
+                <label class="field"><span>Tax ID / EIN</span><input id="provTaxId" autocomplete="off" placeholder="12-3456789" /></label>
+                <label class="field"><span>Phone</span><input id="provPhone" autocomplete="off" placeholder="(555) 010-2200" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field"><span>License state</span><select id="provLicenseState"><option value="">Select state…</option></select></label>
+                <label class="field"><span>License type</span><input id="provLicenseType" list="licenseTypeList" autocomplete="off" placeholder="LPCC" /></label>
+                <label class="field"><span>License number</span><input id="provLicenseNumber" autocomplete="off" placeholder="LPCC-12345" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field span-2"><span>Street address</span><input id="provAddress" autocomplete="off" placeholder="123 Main St, Suite 200" /></label>
+                <label class="field"><span>ZIP</span><input id="provZip" inputmode="numeric" autocomplete="off" placeholder="90001" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field"><span>City</span><input id="provCity" autocomplete="off" placeholder="Los Angeles" /></label>
+                <label class="field"><span>Email</span><input id="provEmail" type="email" autocomplete="off" placeholder="billing@example.com" /></label>
+                <label class="field"><span>Website (optional)</span><input id="provWebsite" autocomplete="off" placeholder="example.com" /></label>
+              </div>
+              <p class="hint" id="licenseHint">License type fills in automatically from the state — e.g. LPCC in California, LMHC in New York, LPC in Texas. That is a common counseling title only; verify what your state board requires.</p>
+              <p class="hint" id="providerStatus" aria-live="polite"></p>
+            </section>
+
+            <!-- Superbill -->
+            <section class="panel-block" id="panelSuperbill">
+              <div class="block-head">
+                <h2>2 · Superbill details</h2>
+                <span class="hint" style="margin:0">Itemized statement for insurance reimbursement</span>
+              </div>
+              <div class="grid-3">
+                <label class="field"><span>Statement #</span><input id="sbNumber" autocomplete="off" /></label>
+                <label class="field"><span>Statement date</span><input id="sbDate" type="date" /></label>
+                <label class="field"><span>Statement covers</span><input id="sbPeriod" readonly value="Auto from sessions" /></label>
+              </div>
+              <div class="block-head" style="margin-top:12px">
+                <h3 class="subhead">Client &amp; insurance</h3>
+              </div>
+              <div class="grid-3">
+                <label class="field"><span>Client name *</span><input id="sbClientName" autocomplete="off" /></label>
+                <label class="field"><span>Date of birth</span><input id="sbClientDob" type="date" /></label>
+                <label class="field"><span>Insurance carrier</span><input id="sbCarrier" autocomplete="off" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field"><span>Member ID</span><input id="sbMemberId" autocomplete="off" /></label>
+                <label class="field"><span>Group #</span><input id="sbGroupNo" autocomplete="off" /></label>
+                <label class="field"><span>Client address (optional)</span><input id="sbClientAddress" autocomplete="off" /></label>
+              </div>
+
+              <div class="block-head" style="margin-top:16px">
+                <h2 style="margin:0">Sessions</h2>
+                <div class="inline-actions">
+                  <label class="field" style="flex-direction:row;align-items:center;gap:6px">
+                    <span style="text-transform:none;font-size:.78rem">Default fee $</span>
+                    <input id="sbDefaultFee" type="number" min="0" step="0.01" style="width:88px" />
+                  </label>
+                  <button type="button" class="btn-secondary btn-sm" id="addSessionBtn">+ Add session</button>
+                </div>
+              </div>
+              <div class="quick-chips" id="sbQuickChips" aria-label="Quick add a session">
+                <button type="button" class="quick-chip" data-add-cpt="90837"><strong>90837</strong> · 60-min</button>
+                <button type="button" class="quick-chip" data-add-cpt="90834"><strong>90834</strong> · 45-min</button>
+                <button type="button" class="quick-chip" data-add-cpt="90791"><strong>90791</strong> · intake</button>
+                <button type="button" class="quick-chip" data-add-cpt="90847"><strong>90847</strong> · family</button>
+              </div>
+              <div class="rows" id="sbSessions"></div>
+              <p class="hint">CPT numbers are common presets; descriptions are plain-language helpers, not AMA descriptors. CPT® is a registered trademark of the American Medical Association.</p>
+
+              <div class="block-head" style="margin-top:12px">
+                <span class="hint" style="margin:0">Saved session presets (saved in this browser only) — click to add a row</span>
+              </div>
+              <div class="preset-chips" id="presetChips"></div>
+
+              <div class="totals-strip" id="sbTotals">
+                <div class="t-item"><span>Sessions</span><strong data-total="sessions">0</strong></div>
+                <div class="t-item"><span>Total charges</span><strong data-total="charge">$0.00</strong></div>
+                <div class="t-item"><span>Paid by client</span><strong data-total="paid">$0.00</strong></div>
+                <div class="t-item major"><span>Balance due</span><strong data-total="balance">$0.00</strong></div>
+              </div>
+
+              <div class="checks-panel">
+                <div class="checks-head"><span>Claim &amp; compliance checks</span><span id="sbCheckCount"></span></div>
+                <ul class="checks-list" id="sbChecks"></ul>
+              </div>
+            </section>
+
+            <!-- GFE -->
+            <section class="panel-block" id="panelGfe" hidden>
+              <div class="block-head">
+                <h2>2 · Good Faith Estimate</h2>
+                <span class="hint" style="margin:0">No Surprises Act · uninsured &amp; self-pay clients</span>
+              </div>
+              <div class="grid-3">
+                <label class="field"><span>GFE ID</span><input id="gfeNumber" autocomplete="off" /></label>
+                <label class="field"><span>Issue date</span><input id="gfeIssueDate" type="date" /></label>
+                <label class="field"><span>Care start date</span><input id="gfeStartDate" type="date" /></label>
+              </div>
+              <div class="grid-3" style="margin-top:10px">
+                <label class="field"><span>Client name *</span><input id="gfeClientName" autocomplete="off" /></label>
+                <label class="field"><span>Client date of birth</span><input id="gfeClientDob" type="date" /></label>
+                <label class="field"><span>Client email (optional)</span><input id="gfeClientEmail" type="email" autocomplete="off" /></label>
+              </div>
+              <div class="grid-2" style="margin-top:10px">
+                <label class="field"><span>Expected diagnosis code (ICD-10-CM)</span><input id="gfeDiagnosis" list="icdList" autocomplete="off" placeholder="F41.1" /></label>
+                <label class="field"><span>Valid for (months)</span><input id="gfeValidMonths" type="number" min="12" step="1" /></label>
+              </div>
+
+              <div class="block-head" style="margin-top:16px">
+                <h2 style="margin:0">Expected items or services</h2>
+                <button type="button" class="btn-secondary btn-sm" id="addGfeItemBtn">+ Add service</button>
+              </div>
+              <div class="rows" id="gfeItems"></div>
+
+              <div class="totals-strip" id="gfeTotals" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="t-item"><span>Expected sessions</span><strong data-gtot="sessions">0</strong></div>
+                <div class="t-item"><span>Average / session</span><strong data-gtot="avg">$0.00</strong></div>
+                <div class="t-item major"><span>Total expected cost</span><strong data-gtot="total">$0.00</strong></div>
+              </div>
+              <p class="hint" id="gfePlanHint">Estimated plan length: —</p>
+              <label class="field" style="margin-top:10px"><span>Additional note on the estimate (optional)</span><textarea id="gfeNote" rows="2" placeholder="e.g. Reduced-fee agreement; additional sessions require a new estimate."></textarea></label>
+
+              <div class="checks-panel">
+                <div class="checks-head"><span>GFE checks</span><span id="gfeCheckCount"></span></div>
+                <ul class="checks-list" id="gfeChecks"></ul>
+              </div>
+            </section>
+
+            <!-- Backup / reset -->
+            <section class="panel-block" id="dataBlock">
+              <div class="block-head">
+                <h2>3 · Local backup &amp; reset</h2>
+                <div class="inline-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="loadSampleBtn">Load sample data</button>
+                  <button type="button" class="btn-ghost btn-sm" id="resetAllBtn">Clear all fields</button>
+                </div>
+              </div>
+              <p class="hint">Client details are <strong>never saved automatically</strong> — close the tab and they are gone. A provider profile and session presets are kept in this browser only when you explicitly save them. Download a case JSON if you want to keep a superbill or GFE on your device.</p>
+              <div class="inline-actions" style="margin-top:8px">
+                <button type="button" class="btn-secondary btn-sm" id="backupBtn">Download case JSON</button>
+                <label class="btn-secondary btn-sm" style="display:inline-flex;align-items:center;cursor:pointer">Restore case JSON<input type="file" id="restoreInput" accept="application/json,.json" class="visually-hidden" /></label>
+                <span class="hint" id="storageStatus" style="margin:0"></span>
+              </div>
+            </section>
+          </div>
+
+          <!-- ============ PREVIEW PANEL ============ -->
+          <aside class="preview-pane" aria-label="Document preview">
+            <div class="preview-head">
+              <h2 id="previewTitle">Superbill preview</h2>
+              <div class="preview-tools">
+                <span class="chip">Letter · 8.5 × 11 in</span>
+              </div>
+            </div>
+            <div class="paper-scroll">
+              <div class="paper" id="paper">
+                <div class="paper-accent"></div>
+                <div id="paperContent"></div>
+              </div>
+            </div>
+            <div class="preview-actions">
+              <button type="button" class="btn-primary" id="downloadSuperbillBtn">Download Superbill PDF</button>
+              <button type="button" class="btn-primary" id="downloadGfeBtn" hidden>Download GFE PDF</button>
+              <button type="button" class="btn-secondary" id="printBtn">Print</button>
+            </div>
+            <p class="small">A Letter-size vector PDF built in your browser with pdf-lib — no watermark, no server. "Print" prints only the document.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="disclaimer-box" role="note">
+        <strong>Not legal or medical billing advice or HIPAA compliance certification.</strong> Verify codes, payer requirements and No Surprises Act requirements independently. SuperbillOrbit is a document generator, not a covered entity, and does not provide a business associate agreement (BAA).
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <p class="section-kicker">How it works</p>
+      <h2 class="section-title">Three steps, no account, nothing uploaded</h2>
+      <p class="section-lead">Fill the form on the left, watch the Letter-size preview update, and download a clean PDF. Everything is computed in the tab you have open.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="step-num">1</span>
+          <h3>Save your provider profile</h3>
+          <p>Name, NPI, EIN, license state &amp; number, address. The license title (LPCC · LMHC · LPC …) fills in from the state. Saved on this device only when you press save.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2</span>
+          <h3>Add sessions or an expected plan</h3>
+          <p>For a superbill, add each date of service with CPT, modifier, place of service, ICD-10, charge and paid amount. For a GFE, enter expected sessions, unit fee and frequency — totals calculate as you type.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3</span>
+          <h3>Download the PDF or print</h3>
+          <p>Letter-size vector PDF with no watermark. The GFE includes the standard right-to-a-Good-Faith-Estimate notice. No file is ever sent to a server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <p class="section-kicker">Why clinicians look for this</p>
+      <h2 class="section-title">Built for private practice — without the subscription or the cloud</h2>
+      <p class="section-lead">Most superbill tools are monthly subscriptions with a client portal or cloud storage. For a solo therapist, the simplest and safest place for a client's name, date of birth, member ID and diagnosis is the browser tab already open on your own computer.</p>
+      <div class="cards four">
+        <div class="card">
+          <span class="flag" aria-hidden="true">🔒</span>
+          <h3>PHI stays local</h3>
+          <p>No upload, no server, no cloud storage, no analytics or advertising script. Verify it yourself: open DevTools → Network and watch only local files load.</p>
+        </div>
+        <div class="card">
+          <span class="flag" aria-hidden="true">🧾</span>
+          <h3>Superbill + GFE together</h3>
+          <p>Out-of-network superbill and No Surprises Act Good Faith Estimate in one tool, with the standard notice language and the $400 dispute-right statement.</p>
+        </div>
+        <div class="card">
+          <span class="flag" aria-hidden="true">🩺</span>
+          <h3>Claim checks as you type</h3>
+          <p>NPI Luhn checksum, EIN format, ICD-10 shape, NPI/date sanity, telehealth modifier 95 hint for POS 02/10, duplicate-session warning, session totals and balance.</p>
+        </div>
+        <div class="card">
+          <span class="flag" aria-hidden="true">💵</span>
+          <h3>No subscription</h3>
+          <p>Free and fully functional: unlimited PDFs, no watermark, no account. A $19 one-time Pro plan (planned) adds saved profiles &amp; presets, clinic logo, custom footer and batch ZIP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pro">
+    <div class="container">
+      <div class="pro-box">
+        <div>
+          <span class="pro-pill">SuperbillOrbit Pro — planned</span>
+          <h2>Pay once, keep it forever</h2>
+          <p>The free tool stays free and unlimited. Pro is for clinicians who want the small conveniences that save time every month:</p>
+          <ul class="pro-list">
+            <li>Unlimited saved provider profiles and session presets (Free keeps 1 profile and 3 presets)</li>
+            <li>Monthly batch ZIP — one superbill PDF per client from a local list</li>
+            <li>Clinic logo and custom footer / letterhead text on your documents</li>
+            <li>Priority email support for setup and export questions</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <span class="planned-tag">Not on sale yet</span>
+          <div class="price-big">$19 <small>one-time</small></div>
+          <p class="small" style="margin:0">No subscription. Checkout is being set up (Gumroad). Until then, every Pro feature above is marked "planned" — the free generator below is complete and has no watermark.</p>
+          <button type="button" class="btn-secondary" id="proNotifyBtn" disabled aria-disabled="true">Pro checkout — coming soon</button>
+          <p class="small" style="margin:0">No email form, no tracking. Nothing to sign up for today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="section-kicker">Common questions</p>
+      <h2 class="section-title">Quick answers</h2>
+      <div class="faq-mini">
+        <div class="qa"><h3>Does SuperbillOrbit upload client information?</h3><p>No. Everything runs inside your browser tab. There is no server, no account, no upload and no analytics script — open DevTools → Network to confirm only this site's files load.</p></div>
+        <div class="qa"><h3>Is SuperbillOrbit HIPAA compliant?</h3><p>It is a local document generator, not a covered entity, and we do not sign BAAs or claim HIPAA certification. No data is received or stored; your device security and access controls remain your responsibility.</p></div>
+        <div class="qa"><h3>What goes on a superbill?</h3><p>Provider name, NPI, tax ID and license; client name, DOB, insurance carrier and member ID; and each session's date, CPT code, modifier, place of service, ICD-10 diagnosis, charge and amount paid. The balance is calculated for you.</p></div>
+        <div class="qa"><h3>Who needs a Good Faith Estimate?</h3><p>Uninsured and self-pay clients. Usually a written GFE is required when care is scheduled at least 3 business days ahead or when the client asks, and a bill $400 above it can be disputed.</p></div>
+      </div>
+      <p style="margin-top:18px"><a class="btn-secondary btn-sm" href="faq.html">Read the full FAQ →</a> &nbsp; <a class="btn-secondary btn-sm" href="superbill-template.html">Superbill template guide</a> &nbsp; <a class="btn-secondary btn-sm" href="good-faith-estimate-generator.html">Good Faith Estimate guide</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div><strong>SuperbillOrbit</strong> · Free local superbill &amp; Good Faith Estimate generator for US mental health clinicians — 100% in your browser.</div>
+      <div class="footer-links">
+        <a href="#tool">Make a document</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://runlocaltools.com/">RunLocalTools — more private browser tools</a>
+      </div>
+    </div>
+    <p class="footer-note">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently. CPT® is a registered trademark of the American Medical Association. ICD-10-CM is maintained by CDC/NCHS. SuperbillOrbit is not a covered entity and does not provide a BAA.</p>
+  </div>
+  <div class="container footer-network">
+    <span>More free local tools by <a href="https://runlocaltools.com/">RunLocalTools</a>:</span>
+    <a href="https://snipbg.runlocaltools.com/">SnipBG</a>
+    <a href="https://textorbit.runlocaltools.com/">TextOrbit</a>
+    <a href="https://signlane.runlocaltools.com/">SignLane</a>
+    <a href="https://saveimageas.runlocaltools.com/">Save Image As</a>
+    <a href="https://gridtosheet.runlocaltools.com/">GridToSheet</a>
+    <a href="https://waveorbit.runlocaltools.com/">WaveOrbit</a>
+    <a href="https://upscalenest.runlocaltools.com/">UpscaleNest</a>
+    <a href="https://invoorbit.runlocaltools.com/">InvoOrbit</a>
+  </div>
+</footer>
+
+<datalist id="cptList"></datalist>
+<datalist id="icdList"></datalist>
+<datalist id="modList"></datalist>
+<datalist id="licenseTypeList"></datalist>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
