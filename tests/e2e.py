@@ -143,7 +143,7 @@ def http_get(url):
 def static_checks(base):
     files = ["index.html", "about.html", "faq.html", "privacy.html", "superbill-template.html",
              "good-faith-estimate-generator.html", "404.html", "robots.txt", "sitemap.xml", ".nojekyll",
-             "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/data.js", "assets/site.js",
+             "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/pro.js", "assets/data.js", "assets/site.js",
              "assets/style.css", "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     texts = {}
     for f in files:
@@ -163,15 +163,15 @@ def static_checks(base):
     check("WebApplication free offer $0", webapp["offers"][0]["price"] == "0" and webapp["offers"][0]["priceCurrency"] == "USD")
     faqld = [x for x in graph if x.get("@type") == "FAQPage"][0]
     check("index FAQ JSON-LD ≥ 5 Q&A", len(faqld["mainEntity"]) >= 5, str(len(faqld["mainEntity"])))
-    check("index has CSP meta with connect-src 'none' and default-src 'self'",
-          "Content-Security-Policy" in idx and "connect-src 'none'" in idx and "default-src 'self'" in idx)
+    check("index has CSP meta with connect-src https://api.gumroad.com and default-src 'self'",
+          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com" in idx and "default-src 'self'" in idx)
     ext_re = re.compile(r'<script[^>]+\bsrc="https?://|<link[^>]+rel="(?:stylesheet|preload|preconnect|dns-prefetch|modulepreload|icon)"[^>]+href="https?://')
     check("index has no external script/link resource", not ext_re.search(idx))
     check("index has required disclaimers", "Not legal or medical billing advice or HIPAA compliance certification" in idx
           and "Verify codes and No Surprises Act requirements independently" in idx)
     check("index mentions 100% client-side / 0 uploads / no analytics", "100% client-side" in idx and "0 uploads" in idx and "0 analytics" in idx)
     check("index has Superbill + GFE tabs", 'id="tabSuperbill"' in idx and 'id="tabGfe"' in idx)
-    check("index has Pro planned $19 not on sale", "$19" in idx and "Not on sale yet" in idx and "planned" in idx)
+    check("index has Pro live ($19 + Gumroad + license modal)", "$19" in idx and "https://2chil.gumroad.com/l/superbillorbit-pro" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx and "Not on sale yet" not in idx)
     check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html"]))
 
     pages = {"index.html": idx}
@@ -185,7 +185,7 @@ def static_checks(base):
         ok = ('href="https://runlocaltools.com/"' in h and all(s in h for s in siblings)
               and "Not legal or medical billing advice or HIPAA compliance certification" in h
               and f'<link rel="canonical" href="{BASE_CANON}{rel}"' in h
-              and "Content-Security-Policy" in h and "connect-src 'none'" in h)
+              and "Content-Security-Policy" in h and (("connect-src https://api.gumroad.com" in h) if name == "index.html" else ("connect-src 'none'" in h)))
         check(f"{name}: canonical + CSP + hub + 8 sibling links + disclaimer", ok)
         check(f"{name}: no external script/link resource", not ext_re.search(h))
     faq_html = pages["faq.html"]

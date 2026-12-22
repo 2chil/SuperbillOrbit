@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://api.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <title>SuperbillOrbit — Free Superbill &amp; Good Faith Estimate Generator (100% Local, No Upload)</title>
 <meta name="description" content="Create a superbill and Good Faith Estimate (GFE) in your browser. Built for US mental health clinicians — no upload, no account, no tracking." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/" />
@@ -43,7 +43,8 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Modern browser with JavaScript (Chrome, Edge, Firefox, Safari)",
       "offers": [
-        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" }
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
+        { "@type": "Offer", "name": "SuperbillOrbit Pro — Lifetime License", "price": "19", "priceCurrency": "USD", "url": "https://2chil.gumroad.com/l/superbillorbit-pro" }
       ],
       "featureList": [
         "Out-of-network superbill generator with session line items, CPT code presets, ICD-10 diagnosis, modifier, place of service, charge, paid and balance",
@@ -52,6 +53,7 @@
         "Letter-size vector PDF download built locally with pdf-lib — no watermark, no server upload",
         "Printable document view",
         "Local provider profile and session preset storage (explicit only); client details are volatile unless you export a local JSON backup",
+        "Pro ($19 one-time): unlimited saved provider profiles and session presets, monthly batch ZIP (one superbill PDF per client), clinic logo and custom footer",
         "100% browser-local processing: no account, no upload, no tracking or analytics scripts"
       ]
     },
@@ -82,7 +84,7 @@
         {
           "@type": "Question",
           "name": "Is SuperbillOrbit free, and is there a watermark?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, the free tool is fully functional: unlimited superbills and GFEs, clean Letter-size vector PDFs with no watermark, no account and no upload. A one-time Pro plan ($19, planned) will add convenience features such as unlimited saved presets, clinic logo, custom footer and multi-client batch ZIP." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, the free tool is fully functional: unlimited superbills and GFEs, clean Letter-size vector PDFs with no watermark, no account and no upload. An optional one-time $19 Pro license adds unlimited saved provider profiles and session presets (free: 1 profile and 3 presets), a monthly batch ZIP with one superbill PDF per client, a clinic logo and a custom footer line. Buy it on Gumroad at 2chil.gumroad.com/l/superbillorbit-pro and activate the key in the Pro section." }
         },
         {
           "@type": "Question",
@@ -313,6 +315,45 @@
                 <span class="hint" id="storageStatus" style="margin:0"></span>
               </div>
             </section>
+
+            <!-- Pro tools -->
+            <section class="panel-block" id="proLibraryBlock">
+              <div class="block-head">
+                <h2>4 · Pro tools <span class="pro-tag">Pro</span></h2>
+              </div>
+
+              <h3 class="subhead">Saved provider profiles <span class="pro-tag">Pro</span></h3>
+              <p class="hint" id="proProfileHint">Free saves 1 profile slot. Pro unlocks unlimited named profiles.</p>
+              <div class="pro-row">
+                <label class="field" style="flex:1 1 220px"><span>Profile name</span><input id="proProfileName" autocomplete="off" placeholder="e.g. Dr. Chen — Riverbend" /></label>
+                <button type="button" class="btn-secondary btn-sm" id="proSaveProfileBtn">Save profile to library</button>
+              </div>
+              <div id="proProfileList"></div>
+
+              <h3 class="subhead" style="margin-top:16px">Clinic logo &amp; custom footer <span class="pro-tag">Pro</span></h3>
+              <p class="hint" id="proLogoHint">Upload a PNG or JPG logo (max 1 MB) and add a custom footer line to your superbill and GFE PDFs.</p>
+              <div class="pro-row">
+                <input type="file" id="proLogoInput" accept="image/png,image/jpeg" hidden />
+                <button type="button" class="btn-secondary btn-sm" id="proLogoBtn">Upload logo</button>
+                <button type="button" class="btn-ghost btn-sm" id="proLogoClearBtn">Remove logo</button>
+              </div>
+              <img id="proLogoPreview" class="pro-logo-preview" alt="Clinic logo preview" hidden />
+              <div class="pro-row">
+                <label class="field" style="flex:1 1 260px"><span>Custom footer / letterhead line</span><input id="proFooterInput" autocomplete="off" maxlength="120" placeholder="e.g. Riverbend Therapy · 123 Main St · (555) 010-2200" /></label>
+                <button type="button" class="btn-secondary btn-sm" id="proFooterSaveBtn">Save footer</button>
+              </div>
+              <p class="hint" id="proFooterHint">Free keeps the standard footer. Pro adds your clinic logo and custom footer line to PDFs.</p>
+
+              <h3 class="subhead" style="margin-top:16px">Monthly batch ZIP <span class="pro-tag">Pro</span></h3>
+              <p class="hint" id="proBatchHint">One line per session: Client name | Date (YYYY-MM-DD) | CPT | ICD-10 | Charge | Paid. Each distinct client gets one superbill PDF with the current provider profile. Batch ZIP is part of Pro.</p>
+              <label class="field"><span>Batch sessions</span>
+                <textarea id="proBatchInput" rows="4" placeholder="Jordan Rivera | 2026-12-01 | 90837 | F41.1 | 160 | 0"></textarea>
+              </label>
+              <div class="inline-actions" style="margin-top:6px">
+                <button type="button" class="btn-secondary btn-sm" id="proBatchSampleBtn">Fill example</button>
+                <button type="button" class="btn-primary btn-sm" id="proBatchZipBtn">Download batch ZIP</button>
+              </div>
+            </section>
           </div>
 
           <!-- ============ PREVIEW PANEL ============ -->
@@ -394,7 +435,7 @@
         <div class="card">
           <span class="flag" aria-hidden="true">💵</span>
           <h3>No subscription</h3>
-          <p>Free and fully functional: unlimited PDFs, no watermark, no account. A $19 one-time Pro plan (planned) adds saved profiles &amp; presets, clinic logo, custom footer and batch ZIP.</p>
+          <p>Free and fully functional: unlimited PDFs, no watermark, no account. An optional $19 one-time Pro license adds unlimited saved profiles &amp; presets, clinic logo, custom footer and a monthly batch ZIP.</p>
         </div>
       </div>
     </div>
@@ -402,24 +443,26 @@
 
   <section class="section" id="pro">
     <div class="container">
-      <div class="pro-box">
+      <div class="pro-box" id="proBox">
         <div>
-          <span class="pro-pill">SuperbillOrbit Pro — planned</span>
-          <h2>Pay once, keep it forever</h2>
+          <span class="pro-pill">Pro — $19 one-time · Lifetime license</span>
+          <h2>SuperbillOrbit Pro — pay once, keep it forever</h2>
           <p>The free tool stays free and unlimited. Pro is for clinicians who want the small conveniences that save time every month:</p>
           <ul class="pro-list">
-            <li>Unlimited saved provider profiles and session presets (Free keeps 1 profile and 3 presets)</li>
-            <li>Monthly batch ZIP — one superbill PDF per client from a local list</li>
-            <li>Clinic logo and custom footer / letterhead text on your documents</li>
+            <li><strong>Unlimited saved provider profiles and session presets</strong> (Free keeps 1 profile and 3 presets)</li>
+            <li><strong>Monthly batch ZIP</strong> — one superbill PDF per client from a local list</li>
+            <li><strong>Clinic logo and custom footer / letterhead text</strong> on your superbill and GFE PDFs</li>
             <li>Priority email support for setup and export questions</li>
           </ul>
         </div>
         <div class="price-card">
-          <span class="planned-tag">Not on sale yet</span>
+          <span class="pro-pill" style="align-self:flex-start">Lifetime license</span>
           <div class="price-big">$19 <small>one-time</small></div>
-          <p class="small" style="margin:0">No subscription. Checkout is being set up (Gumroad). Until then, every Pro feature above is marked "planned" — the free generator below is complete and has no watermark.</p>
-          <button type="button" class="btn-secondary" id="proNotifyBtn" disabled aria-disabled="true">Pro checkout — coming soon</button>
-          <p class="small" style="margin:0">No email form, no tracking. Nothing to sign up for today.</p>
+          <p class="small" style="margin:0">No subscription. Checkout is handled by Gumroad; your license key is emailed and shown on the receipt.</p>
+          <a class="btn-primary" id="proBuyBtn" href="https://2chil.gumroad.com/l/superbillorbit-pro" target="_blank" rel="noopener">Buy SuperbillOrbit Pro — $19</a>
+          <button type="button" class="btn-secondary" id="proActivateBtn">Already bought? Activate license</button>
+          <div class="pro-state" id="proState"><span class="pro-state-dot" aria-hidden="true"></span><span id="proStateText">Pro is not active on this browser yet.</span></div>
+          <p class="small" style="margin:0">License keys are verified with Gumroad's license API when you click Activate license — your client details are never sent anywhere. The free generator stays free and has no watermark.</p>
         </div>
       </div>
     </div>
@@ -472,10 +515,45 @@
 <datalist id="modList"></datalist>
 <datalist id="licenseTypeList"></datalist>
 
+<!-- ===== PRO ACTIVATION MODAL ===== -->
+<div class="modal-backdrop" id="proModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="modal-close" id="btnProClose" aria-label="Close">×</button>
+    <span class="pro-pill">Pro</span>
+    <h2 id="proModalTitle">Unlock SuperbillOrbit Pro — $19 lifetime</h2>
+    <p class="modal-lead">One-time payment. One license key works on every browser and device you use.</p>
+    <ul class="modal-features">
+      <li>Unlimited saved provider profiles and session presets</li>
+      <li>Monthly batch ZIP — one superbill PDF per client</li>
+      <li>Clinic logo and custom footer on your PDFs</li>
+      <li>Priority email support — the free tool stays free forever</li>
+    </ul>
+    <div class="modal-buy-row">
+      <a class="btn-primary" id="proModalBuy" href="https://2chil.gumroad.com/l/superbillorbit-pro" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+      <span class="modal-buy-note">Opens Gumroad checkout in a new tab. Your key appears on the receipt and by email.</span>
+    </div>
+    <div class="modal-divider"><span>Already bought? Activate your license</span></div>
+    <div class="modal-activate" id="modalActivate">
+      <label class="field">
+        <span>License key</span>
+        <input type="text" id="licenseKeyInput" placeholder="Paste your Gumroad license key" autocomplete="off" spellcheck="false" />
+      </label>
+      <button type="button" class="btn-primary" id="btnActivate">Activate license</button>
+    </div>
+    <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+    <div class="modal-active" id="modalActive" hidden>
+      <p><strong>Pro is active on this browser.</strong></p>
+      <p class="modal-active-key" id="modalActiveKey"></p>
+      <button type="button" class="btn-secondary" id="btnDeactivate">Deactivate this browser</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/vendor/pdf-lib.min.js"></script>
 <script src="assets/data.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

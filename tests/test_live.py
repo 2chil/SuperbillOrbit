@@ -120,7 +120,7 @@ def live_static_checks():
     idx = texts[""].decode("utf-8")
     check("live canonical = BASE", f'<link rel="canonical" href="{BASE}"' in idx)
     check("live og:url = BASE + og:image", f'<meta property="og:url" content="{BASE}"' in idx and f"{BASE}assets/og-image.png" in idx)
-    check("live index CSP connect-src 'none'", "Content-Security-Policy" in idx and "connect-src 'none'" in idx)
+    check("live index CSP connect-src https://api.gumroad.com", "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com" in idx)
     check("live index JSON-LD WebApplication + FAQPage", '"WebApplication"' in idx and '"FAQPage"' in idx)
     check("live index disclaimers + privacy strip", "Not legal or medical billing advice or HIPAA compliance certification" in idx and "Your client's PHI stays on this device" in idx)
     check("live index has hub + 8 sibling links", all(s in idx for s in ["https://runlocaltools.com/", "https://snipbg.runlocaltools.com/", "https://invoorbit.runlocaltools.com/", "https://upscalenest.runlocaltools.com/"]))

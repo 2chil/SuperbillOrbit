@@ -11,7 +11,8 @@ A solo therapist needs an itemized out-of-network **superbill** for a client and
 - **Superbill generator** — provider profile (name, credentials, NPI, tax ID/EIN, license, address, contact), client & insurance details, repeatable session rows (date of service, CPT preset or manual code, modifier, place of service 11/02/10/…, ICD-10, charge, paid, balance), automatic totals.
 - **Good Faith Estimate generator** — expected items or services with CPT, frequency, session count, unit fee and line total; total expected cost, average per session, estimated plan length; expected diagnosis; the standard "Right to a Good Faith Estimate" notice (including the $400 dispute right, www.cms.gov/nosurprises, 1-800-985-3059) and statutory disclaimers.
 - **Claim & compliance checks** — required fields, NPI Luhn checksum, EIN format, ICD-10 shape, date sanity (DOS before DOB), duplicate date + CPT + POS rows, telehealth modifier 95/93 hint for POS 02/10, totals and balance.
-- **Local provider profile & session presets** — stored in this browser's localStorage only when you press Save (1 provider profile + 3 session presets on Free).
+- **Local provider profile & session presets** — stored in this browser's localStorage only when you press Save (1 provider profile + 3 session presets on Free; Pro: unlimited profiles and presets).
+- **Pro ($19 one-time)** — Gumroad https://2chil.gumroad.com/l/superbillorbit-pro · product ID `qBs_UcXkTxqDeP_aEx24pA==` · `assets/pro.js` (`window.SuperbillPro`): unlimited saved profiles/presets, monthly batch ZIP (one superbill PDF per client), clinic logo and custom footer. Storage keys `superbillorbit_pro_license`, `superbillorbit_pro_profiles_v1`, `superbillorbit_pro_brand_v1`.
 - **Local case JSON backup** — download / restore a case file you keep on your device. Client details are never saved automatically.
 - **Letter-size vector PDF** — built in the browser with pdf-lib; no watermark, no brand in the document body; printable HTML view (print CSS outputs only the document).
 - **Static pages** — generator, FAQ (16 Q&As), about, privacy policy, superbill template guide, Good Faith Estimate guide, 404, robots.txt, sitemap.xml.
@@ -19,7 +20,7 @@ A solo therapist needs an itemized out-of-network **superbill** for a client and
 ## Privacy architecture
 
 - Static site only — no backend, no API calls, no cookies, no analytics, no ads, no external fonts or CDNs.
-- Content-Security-Policy on every page sets `connect-src 'none'` (blocks fetch/XHR/beacon/WebSocket), `script-src 'self'`, `img-src 'self' data: blob:`.
+- Content-Security-Policy: `connect-src 'none'` on every page except `index.html`, whose `connect-src https://api.gumroad.com` allows only the Pro license verification request; `script-src 'self'`, `img-src 'self' data: blob:`.
 - Client details live in tab memory only. The two optional localStorage keys are `superbillorbit_provider_v1` and `superbillorbit_presets_v1`.
 - pdf-lib 1.17.1 (MIT) is served from `assets/vendor/pdf-lib.min.js`.
 

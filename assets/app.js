@@ -7,6 +7,9 @@
   var LS_PROVIDER = "superbillorbit_provider_v1";
   var LS_PRESETS = "superbillorbit_presets_v1";
   var MAX_FREE_PRESETS = 3;
+  var MAX_PRO_PRESETS = 200;
+  var PRO_PROFILES_KEY = "superbillorbit_pro_profiles_v1";
+  var PRO_BRAND_KEY = "superbillorbit_pro_brand_v1";
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var TELE_CODES = ["90791", "90832", "90834", "90837", "90846", "90847", "90853", "90839", "90840", "90833", "90836", "90838"];
 
@@ -433,7 +436,7 @@
       return '<div class="pv-dx"><code>' + esc(code) + "</code>" + (desc ? " \u2014 " + esc(desc) : "") + "</div>";
     }).join("") : '<p class="pv-line">No diagnosis codes added.</p>';
 
-    return '' +
+    return '' + brandHeaderHtml() +
       '<div class="pv-head">' +
         '<div class="pv-provider">' +
           '<div class="pv-practice">' + esc(practice) + "</div>" +
@@ -471,7 +474,8 @@
       "</table>" +
       '<div class="pv-section"><h4>Diagnoses (ICD-10-CM)</h4>' + dxHtml + "</div>" +
       '<div class="pv-section"><p>This itemized statement is provided so the client can submit a claim to their health plan for out-of-network reimbursement. Attach receipts or payment records if requested by the plan.</p></div>' +
-      '<div class="pv-disclaimer">Not legal or medical billing advice. Verify codes, payer requirements and No Surprises Act requirements independently.</div>';
+      '<div class="pv-disclaimer">Not legal or medical billing advice. Verify codes, payer requirements and No Surprises Act requirements independently.</div>' +
+      brandFooterHtml();
   }
 
   function gfePreviewHtml() {
@@ -503,7 +507,7 @@
       "<ul>" + D.GFE_NOTICE.additional.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       '<p class="pv-small-note">' + esc(D.GFE_NOTICE.source) + "</p>";
 
-    return '' +
+    return '' + brandHeaderHtml() +
       '<div class="pv-head">' +
         '<div class="pv-provider">' +
           '<div class="pv-title" style="font-size:18px">Good Faith Estimate</div>' +
@@ -546,7 +550,8 @@
       "</div>" +
       (String(g.note || "").trim() ? '<div class="pv-section"><h4>Notes</h4><p>' + esc(g.note) + "</p></div>" : "") +
       '<div class="pv-notice"><h4>' + esc(D.GFE_NOTICE.title) + "</h4>" + noticeHtml + "</div>" +
-      '<div class="pv-disclaimer">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently.</div>';
+      '<div class="pv-disclaimer">Not legal or medical billing advice or HIPAA compliance certification. Verify codes and No Surprises Act requirements independently.</div>' +
+      brandFooterHtml();
   }
 
   /* ------------------------------ render ------------------------------ */
@@ -722,7 +727,7 @@
     try {
       var raw = localStorage.getItem(LS_PRESETS);
       var arr = raw ? JSON.parse(raw) : [];
-      ui.presets = Array.isArray(arr) ? arr.filter(function (p) { return p && p.cpt; }).slice(0, 50) : [];
+      ui.presets = Array.isArray(arr) ? arr.filter(function (p) { return p && p.cpt; }).slice(0, isPro() ? MAX_PRO_PRESETS : 50) : [];
     } catch (e) { ui.presets = []; }
     renderPresets();
   }
@@ -732,8 +737,8 @@
   function savePresetFrom(item) {
     var cpt = String(item.cpt || "").trim();
     if (!cpt) { toast("Add a CPT code to the row before saving a preset.", true); return; }
-    if (ui.presets.length >= MAX_FREE_PRESETS) {
-      toast("Free saves up to " + MAX_FREE_PRESETS + " presets. Remove one first — unlimited presets are planned for Pro.", true);
+    if (!isPro() && ui.presets.length >= MAX_FREE_PRESETS) {
+      toast("Free saves up to " + MAX_FREE_PRESETS + " presets. Unlock Pro for unlimited presets.", true);
       return;
     }
     var preset = { cpt: cpt, modifier: String(item.modifier || "").trim(), pos: String(item.pos || "11"), charge: String(item.charge == null ? "" : item.charge) };
@@ -968,9 +973,19 @@
   function drawFooters(PDFLib, p, doc, footerLeft) {
     var pages = doc.getPages();
     var total = pages.length;
+    var brand = activeBrand();
+    var brandFooter = brand.footer ? pdfSafe(brand.footer).slice(0, 140) : "";
     for (var i = 0; i < total; i++) {
       var pg = pages[i];
       pg.drawLine({ start: { x: p.M, y: 34 }, end: { x: p.PW - p.M, y: 34 }, thickness: 0.5, color: p.colors.light });
+      if (brandFooter) {
+        var fsz = 7.4;
+        if (p.reg.widthOfTextAtSize(brandFooter, fsz) > p.contentW) fsz = 6.4;
+        if (p.reg.widthOfTextAtSize(brandFooter, fsz) <= p.contentW) {
+          var fw = p.reg.widthOfTextAtSize(brandFooter, fsz);
+          pg.drawText(brandFooter, { x: p.M + (p.contentW - fw) / 2, y: 46, size: fsz, font: p.reg, color: p.colors.slate });
+        }
+      }
       var left = pdfSafe(footerLeft + " \u00B7 Not legal or medical billing advice.");
       if (p.reg.widthOfTextAtSize(left, 6.6) > p.contentW - 60) {
         left = pdfSafe(footerLeft);
@@ -1014,6 +1029,8 @@
     var C = p.colors;
     var prov = state.provider, sb = state.superbill, c = sb.client;
     var tot = computeSuperbill();
+    var sbBrand = activeBrand();
+    var sbLogo = sbBrand.logo ? await embedLogoImage(doc, sbBrand.logo) : null;
     var practice = String(prov.practice || "").trim() || String(prov.name || "").trim() || "Practice";
     var nameLine = [String(prov.name || "").trim() || "Provider name", String(prov.credentials || "").trim()].filter(Boolean).join(", ");
     var addr = providerAddressLines(prov), ids = providerIdLine(prov), contact = providerContactLine(prov);
@@ -1021,8 +1038,15 @@
     // --- header
     var leftX = p.M, rightX = p.PW - p.M;
     var topY = p.y;
-    p.text(practice, leftX, topY - 15, { bold: true, size: 15, color: C.ink });
-    var ly = topY - 30;
+    var sbLogoShift = 0;
+    if (sbLogo) {
+      var slsc = Math.min(120 / (sbLogo.width || 200), 26 / (sbLogo.height || 60));
+      var slw = (sbLogo.width || 200) * slsc, slh = (sbLogo.height || 60) * slsc;
+      p.page.drawImage(sbLogo, { x: leftX, y: topY - slh + 2, width: slw, height: slh });
+      sbLogoShift = slh + 6;
+    }
+    p.text(practice, leftX, topY - 15 - sbLogoShift, { bold: true, size: 15, color: C.ink });
+    var ly = topY - 30 - sbLogoShift;
     p.text(nameLine, leftX, ly, { size: 9.4, color: C.ink, bold: false });
     ly -= 12;
     addr.forEach(function (l) { p.text(l, leftX, ly, { size: 7.8, color: C.slate }); ly -= 10.4; });
@@ -1180,6 +1204,8 @@
     var C = p.colors;
     var prov = state.provider, g = state.gfe, c = g.client;
     var tot = computeGfe();
+    var gfeBrand = activeBrand();
+    var gfeLogo = gfeBrand.logo ? await embedLogoImage(doc, gfeBrand.logo) : null;
     var practice = String(prov.practice || "").trim() || String(prov.name || "").trim() || "Practice";
     var nameLine = [String(prov.name || "").trim() || "Provider name", String(prov.credentials || "").trim()].filter(Boolean).join(", ");
     var addr = providerAddressLines(prov), ids = providerIdLine(prov), contact = providerContactLine(prov);
@@ -1187,13 +1213,20 @@
 
     // --- header
     var leftX = p.M, rightX = p.PW - p.M, topY = p.y;
-    p.text("GOOD FAITH ESTIMATE", leftX, topY - 17, { bold: true, size: 20, color: C.accent });
-    p.text("For uninsured or self-pay individuals \u00B7 No Surprises Act", leftX, topY - 29, { size: 7.2, color: C.gray });
+    var gfeLogoShift = 0;
+    if (gfeLogo) {
+      var glsc = Math.min(120 / (gfeLogo.width || 200), 26 / (gfeLogo.height || 60));
+      var glw = (gfeLogo.width || 200) * glsc, glh = (gfeLogo.height || 60) * glsc;
+      p.page.drawImage(gfeLogo, { x: leftX, y: topY - glh + 2, width: glw, height: glh });
+      gfeLogoShift = glh + 6;
+    }
+    p.text("GOOD FAITH ESTIMATE", leftX, topY - 17 - gfeLogoShift, { bold: true, size: 20, color: C.accent });
+    p.text("For uninsured or self-pay individuals \u00B7 No Surprises Act", leftX, topY - 29 - gfeLogoShift, { size: 7.2, color: C.gray });
     p.textRight("GFE ID: " + (g.number || "-"), rightX, topY - 8, { size: 7.6, color: C.ink, bold: true });
     p.textRight("Issue date: " + fmtDate(g.issueDate), rightX, topY - 19, { size: 7.6, color: C.ink });
     p.textRight("Care start: " + fmtDate(g.startDate), rightX, topY - 30, { size: 7.6, color: C.ink });
     p.textRight("Valid through: " + (validThrough ? fmtDate(validThrough) : "-"), rightX, topY - 41, { size: 7.6, color: C.ink });
-    p.y = topY - 48;
+    p.y = topY - 48 - gfeLogoShift;
 
     // --- provider / client boxes
     p.ensure(70);
@@ -1346,6 +1379,338 @@
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = old || "Download GFE PDF"; }
     }
+  }
+
+  /* ------------------------------ Pro: profiles, logo/footer, batch ZIP ------------------------------ */
+  function isPro() {
+    return !!(window.SuperbillPro && window.SuperbillPro.isActive());
+  }
+  function readJson(key, fallback) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  /* local ZIP writer (Store/Deflate) */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      table[n] = c >>> 0;
+    }
+    CRC_TABLE = table;
+    return table;
+  }
+  function crc32(bytes) {
+    var table = crcTable();
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ table[(crc ^ bytes[i]) & 0xFF];
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dosDateTime(d) {
+    var time = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var date = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    return { time: time, date: date };
+  }
+  async function deflateRaw(bytes) {
+    if (typeof CompressionStream === "undefined" || typeof Response === "undefined") return null;
+    try {
+      var stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    } catch (e) { return null; }
+  }
+  async function buildZip(entries) {
+    var encoder = new TextEncoder();
+    var stamp = dosDateTime(new Date());
+    var parts = [], central = [], offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = encoder.encode(entries[i].name);
+      var raw = entries[i].data;
+      var crc = crc32(raw);
+      var method = 0, payload = raw;
+      if (raw.length > 512) {
+        var deflated = await deflateRaw(raw);
+        if (deflated && deflated.length < raw.length) { method = 8; payload = deflated; }
+      }
+      var local = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, method, true); lv.setUint16(10, stamp.time, true); lv.setUint16(12, stamp.date, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, payload.length, true); lv.setUint32(22, raw.length, true);
+      lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      parts.push(local, payload);
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, method, true); cv.setUint16(12, stamp.time, true); cv.setUint16(14, stamp.date, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, payload.length, true); cv.setUint32(24, raw.length, true);
+      cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+      offset += local.length + payload.length;
+    }
+    var centralSize = 0;
+    for (var j = 0; j < central.length; j++) centralSize += central[j].length;
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    var total = offset + centralSize + eocd.length;
+    var out = new Uint8Array(total), pos = 0;
+    for (var a = 0; a < parts.length; a++) { out.set(parts[a], pos); pos += parts[a].length; }
+    for (var b = 0; b < central.length; b++) { out.set(central[b], pos); pos += central[b].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  /* brand (logo + custom footer) */
+  function proBrand() {
+    var b = readJson(PRO_BRAND_KEY, null);
+    if (b && typeof b.logo === "string" && /^data:image\/(png|jpe?g);base64,/i.test(b.logo)) {
+      return { logo: b.logo, w: Number(b.w) || 2, h: Number(b.h) || 1, footer: typeof b.footer === "string" ? b.footer : "" };
+    }
+    return { logo: "", w: 2, h: 1, footer: b && typeof b.footer === "string" ? b.footer : "" };
+  }
+  function activeBrand() {
+    if (!isPro()) return { logo: "", w: 2, h: 1, footer: "" };
+    return proBrand();
+  }
+  function dataUrlToBytes(dataUrl) {
+    var m = /^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/.exec(String(dataUrl || ""));
+    if (!m) return null;
+    try {
+      var bin = atob(m[1]);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (e) { return null; }
+  }
+  async function embedLogoImage(pdfDoc, dataUrl) {
+    var bytes = dataUrlToBytes(dataUrl);
+    if (!bytes) return null;
+    try {
+      return /^data:image\/png/i.test(dataUrl) ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+    } catch (e) { return null; }
+  }
+  function brandHeaderHtml() {
+    if (!isPro()) return "";
+    var b = proBrand();
+    return b.logo ? '<div class="pv-brand-logo"><img src="' + b.logo + '" alt="Clinic logo" /></div>' : "";
+  }
+  function brandFooterHtml() {
+    if (!isPro()) return "";
+    var b = proBrand();
+    return b.footer ? '<div class="pv-brand-footer">' + esc(b.footer) + "</div>" : "";
+  }
+  function renderBrandPreview() {
+    var img = $("#proLogoPreview");
+    var hint = $("#proLogoHint");
+    var fhint = $("#proFooterHint");
+    var fi = $("#proFooterInput");
+    var b = proBrand();
+    if (img) {
+      if (b.logo) { img.src = b.logo; img.hidden = false; } else { img.removeAttribute("src"); img.hidden = true; }
+    }
+    if (fi && document.activeElement !== fi) fi.value = isPro() ? (b.footer || "") : "";
+    if (hint) {
+      hint.textContent = !isPro()
+        ? "Clinic logo and custom footer are part of Pro — activate a license to use them on your PDFs."
+        : (b.logo ? "Clinic logo saved in this browser. It is drawn on the superbill and GFE PDFs." : "Upload a PNG or JPG logo (max 1 MB).");
+    }
+    if (fhint) {
+      fhint.textContent = !isPro()
+        ? "Free keeps the standard footer. Pro adds your clinic logo and custom footer line to PDFs."
+        : (b.footer ? "Custom footer saved in this browser: \"" + b.footer + "\"" : "Add a custom footer line (e.g. clinic name, address, phone) and press Save footer.");
+    }
+  }
+  function setProLogoFromFile(file) {
+    if (!file) return;
+    if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+    if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast("Use a PNG or JPG logo under 1 MB.", true); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = String(reader.result || "");
+      var tmp = new Image();
+      tmp.onload = function () {
+        var b = proBrand();
+        writeJson(PRO_BRAND_KEY, { logo: dataUrl, w: tmp.naturalWidth || 2, h: tmp.naturalHeight || 1, footer: b.footer || "" });
+        renderBrandPreview();
+        renderPreview();
+        toast("Clinic logo saved in this browser.");
+      };
+      tmp.onerror = function () { toast("Could not read that image.", true); };
+      tmp.src = dataUrl;
+    };
+    reader.onerror = function () { toast("Could not read that image.", true); };
+    reader.readAsDataURL(file);
+  }
+  function clearProLogo() {
+    var b = proBrand();
+    writeJson(PRO_BRAND_KEY, { logo: "", w: 2, h: 1, footer: b.footer || "" });
+    renderBrandPreview();
+    renderPreview();
+    toast("Clinic logo removed.");
+  }
+  function saveProFooter() {
+    if (!isPro()) { toast("Custom footer is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+    var fi = $("#proFooterInput");
+    var text = fi ? String(fi.value || "").trim().slice(0, 120) : "";
+    var b = proBrand();
+    writeJson(PRO_BRAND_KEY, { logo: b.logo, w: b.w, h: b.h, footer: text });
+    renderBrandPreview();
+    renderPreview();
+    toast(text ? "Custom footer saved in this browser." : "Custom footer removed.");
+  }
+
+  /* provider profile library */
+  function readProfiles() {
+    var arr = readJson(PRO_PROFILES_KEY, []);
+    return Array.isArray(arr) ? arr.filter(function (e) { return e && e.id && e.provider; }) : [];
+  }
+  function renderProfiles() {
+    var host = $("#proProfileList");
+    var list = readProfiles();
+    if (host) {
+      host.innerHTML = list.map(function (e) {
+        return '<div class="pro-item" data-prof-id="' + esc(e.id) + '"><div><strong>' + esc(e.name || "Untitled profile") +
+          '</strong><br><span class="hint">' + esc(String(e.provider && e.provider.name || "") + (e.provider && e.provider.practice ? " · " + e.provider.practice : "")) +
+          '</span></div><div class="inline-actions"><button type="button" class="btn-secondary btn-sm" data-prof-load="' + esc(e.id) + '">Load</button>' +
+          '<button type="button" class="btn-ghost btn-sm" data-prof-del="' + esc(e.id) + '">Delete</button></div></div>';
+      }).join("");
+    }
+    var hint = $("#proProfileHint");
+    if (hint) {
+      hint.textContent = isPro()
+        ? "Pro active — unlimited saved provider profiles (" + list.length + " saved)."
+        : "Free saves 1 profile slot (" + list.length + " of 1 used). Pro unlocks unlimited profiles.";
+    }
+  }
+  function saveProfileToLibrary() {
+    var list = readProfiles();
+    if (!isPro() && list.length >= 1) {
+      toast("Free saves 1 profile slot. Unlock Pro for unlimited saved provider profiles.", true);
+      if (window.SuperbillPro) window.SuperbillPro.openModal();
+      return;
+    }
+    if (!String(state.provider.name || "").trim()) { toast("Add the provider name before saving a profile to the library.", true); return; }
+    var name = ($("#proProfileName") && $("#proProfileName").value || "").trim() || state.provider.name;
+    list.unshift({ id: "pr" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name, savedAt: new Date().toISOString(), provider: JSON.parse(JSON.stringify(state.provider)) });
+    if (list.length > 100) list = list.slice(0, 100);
+    writeJson(PRO_PROFILES_KEY, list);
+    if ($("#proProfileName")) $("#proProfileName").value = "";
+    renderProfiles();
+    toast("Provider profile saved to the library: " + name);
+  }
+  function loadProfileFromLibrary(id) {
+    var list = readProfiles(), e = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { e = list[i]; break; } }
+    if (!e) return;
+    var base = blankProvider();
+    Object.keys(base).forEach(function (k) { if (typeof e.provider[k] === "string") base[k] = e.provider[k]; });
+    state.provider = base;
+    syncFormFromState();
+    render();
+    toast("Provider profile loaded: " + (e.name || "Untitled") + ".");
+  }
+  function deleteProfileFromLibrary(id) {
+    var list = readProfiles().filter(function (e) { return e.id !== id; });
+    writeJson(PRO_PROFILES_KEY, list);
+    renderProfiles();
+    toast("Saved provider profile removed from the library.");
+  }
+
+  /* monthly batch ZIP */
+  function parseBatchText(text) {
+    var rows = [];
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      var t = line.trim();
+      if (!t || t.charAt(0) === "#") return;
+      var parts = t.indexOf("|") >= 0 ? t.split("|") : (t.indexOf("\t") >= 0 ? t.split("\t") : t.split(","));
+      parts = parts.map(function (x) { return String(x || "").trim(); });
+      var client = parts[0] || "";
+      var cpt = parts[2] || "";
+      if (!client || !cpt) return;
+      rows.push({ client: client, dos: parts[1] || todayISO(), cpt: cpt, icd10: parts[3] || "", charge: parts[4] || "", paid: parts[5] || "0" });
+    });
+    return rows;
+  }
+  async function buildBatchZip() {
+    if (!isPro()) {
+      toast("Monthly batch ZIP is a Pro feature. Activate a license to use it.", true);
+      if (window.SuperbillPro) window.SuperbillPro.openModal();
+      return;
+    }
+    var input = $("#proBatchInput");
+    var rows = parseBatchText(input ? input.value : "");
+    if (!rows.length) { toast("Add at least one line: Client name | Date | CPT | ICD-10 | Charge | Paid", true); return; }
+    var groups = [], byName = {};
+    rows.forEach(function (r) {
+      var key = r.client.toLowerCase();
+      if (!byName[key]) { byName[key] = { name: r.client, rows: [] }; groups.push(byName[key]); }
+      byName[key].rows.push(r);
+    });
+    var btn = $("#proBatchZipBtn");
+    if (btn) btn.disabled = true;
+    var orig = state;
+    try {
+      var entries = [];
+      var manifest = ["SuperbillOrbit monthly batch ZIP", "Generated: " + new Date().toISOString(), "Clients: " + groups.length, ""];
+      for (var gi = 0; gi < groups.length; gi++) {
+        var g = groups[gi];
+        var b = blankState();
+        b.provider = JSON.parse(JSON.stringify(orig.provider));
+        b.superbill.number = (orig.superbill.number || "SB") + "-" + (gi + 1);
+        b.superbill.date = todayISO();
+        b.superbill.defaultFee = orig.superbill.defaultFee || "";
+        b.superbill.client = { name: g.name, dob: "", address: "", memberId: "", carrier: "", groupNo: "" };
+        b.superbill.sessions = g.rows.map(function (r, ri) {
+          return { id: "b" + gi + "_" + ri, dos: r.dos, cpt: r.cpt, modifier: "", pos: "11", icd10: r.icd10, charge: r.charge, paid: r.paid || "0" };
+        });
+        state = b;
+        var bytes = await buildSuperbillPdf();
+        var fn = "superbill-" + safeName(g.name).toLowerCase() + ".pdf";
+        entries.push({ name: fn, data: bytes });
+        manifest.push("- " + g.name + " → " + fn + " (" + g.rows.length + " session" + (g.rows.length === 1 ? "" : "s") + ")");
+      }
+      manifest.push("", "Each superbill PDF was generated locally in the browser with the current provider profile.", "Client details are included in the PDFs — store the ZIP securely.");
+      entries.push({ name: "batch-manifest.txt", data: new TextEncoder().encode(manifest.join("\n")) });
+      var zipBytes = await buildZip(entries);
+      downloadBlob(new Blob([zipBytes], { type: "application/zip" }), "superbillorbit-batch.zip");
+      toast("Batch ZIP downloaded — " + groups.length + " client superbill" + (groups.length === 1 ? "" : "s") + ".");
+    } catch (err) {
+      console.error(err);
+      toast("Could not build the batch ZIP: " + (err && err.message ? err.message : "unknown error"), true);
+    } finally {
+      state = orig;
+      try { renderPreview(); } catch (e) { /* noop */ }
+      if (btn) btn.disabled = false;
+    }
+  }
+  function fillBatchExample() {
+    var ta = $("#proBatchInput");
+    if (!ta) return;
+    var d = todayISO();
+    ta.value = "Jordan Rivera | " + d + " | 90837 | F41.1 | 160 | 0\n" +
+      "Jordan Rivera | " + d + " | 90834 | F41.1 | 140 | 40\n" +
+      "Alex Kim | " + d + " | 90837 | F33.1 | 160 | 0";
+  }
+
+  function applyProFeatures() {
+    renderProfiles();
+    renderBrandPreview();
+    renderPresets();
+    renderPreview();
+    var bh = $("#proBatchHint");
+    if (bh) bh.textContent = isPro()
+      ? "Pro active — one superbill PDF per client in one ZIP. One line per session: Client name | Date (YYYY-MM-DD) | CPT | ICD-10 | Charge | Paid."
+      : "One line per session: Client name | Date (YYYY-MM-DD) | CPT | ICD-10 | Charge | Paid. Batch ZIP is part of Pro — the free tool keeps unlimited single superbill and GFE PDFs.";
   }
 
   /* ------------------------------ init ------------------------------ */
@@ -1595,6 +1960,32 @@
       render();
       toast("All fields cleared. Any saved provider profile stays saved unless you remove it.");
     });
+
+    // Pro: profile library, logo/footer, batch ZIP
+    if ($("#proSaveProfileBtn")) $("#proSaveProfileBtn").addEventListener("click", saveProfileToLibrary);
+    if ($("#proProfileList")) $("#proProfileList").addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-prof-load],[data-prof-del]") : null;
+      if (!t) return;
+      if (t.getAttribute("data-prof-load")) loadProfileFromLibrary(t.getAttribute("data-prof-load"));
+      else if (t.getAttribute("data-prof-del")) deleteProfileFromLibrary(t.getAttribute("data-prof-del"));
+    });
+    if ($("#proLogoBtn")) $("#proLogoBtn").addEventListener("click", function () {
+      if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+      $("#proLogoInput").click();
+    });
+    if ($("#proLogoInput")) $("#proLogoInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      setProLogoFromFile(f);
+      e.target.value = "";
+    });
+    if ($("#proLogoClearBtn")) $("#proLogoClearBtn").addEventListener("click", clearProLogo);
+    if ($("#proFooterSaveBtn")) $("#proFooterSaveBtn").addEventListener("click", saveProFooter);
+    if ($("#proBatchSampleBtn")) $("#proBatchSampleBtn").addEventListener("click", fillBatchExample);
+    if ($("#proBatchZipBtn")) $("#proBatchZipBtn").addEventListener("click", buildBatchZip);
+
+    window.__toast = toast;
+    if (window.SuperbillPro) window.SuperbillPro.onChange(applyProFeatures);
+    applyProFeatures();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -57,19 +57,21 @@
     <h2>What stays on your device</h2>
     <ul>
       <li><strong>Form data (client, sessions, GFE):</strong> held in the tab's memory only. It is never sent anywhere and is not written to localStorage. Closing or reloading the tab clears it.</li>
-      <li><strong>Provider profile &amp; session presets (optional):</strong> if you press <em>Save profile on this device</em> or save a session preset, the tool writes two localStorage keys on this site's origin: <code>superbillorbit_provider_v1</code> (provider name, credentials, NPI, EIN, license, contact details) and <code>superbillorbit_presets_v1</code> (up to 3 CPT/modifier/POS/fee presets on the free plan). These never include client data.</li>
+      <li><strong>Provider profile &amp; session presets (optional):</strong> if you press <em>Save profile on this device</em> or save a session preset, the tool writes localStorage keys on this site's origin: <code>superbillorbit_provider_v1</code> (provider name, credentials, NPI, EIN, license, contact details) and <code>superbillorbit_presets_v1</code> (up to 3 CPT/modifier/POS/fee presets on the free plan, unlimited with Pro). Pro also adds <code>superbillorbit_pro_profiles_v1</code> (named provider profiles), <code>superbillorbit_pro_brand_v1</code> (clinic logo image and footer text) and <code>superbillorbit_pro_license</code> (license key, purchase email and activation times). These never include client data.</li>
       <li><strong>Downloads:</strong> PDFs and case JSON backups are generated in your browser and saved wherever your browser saves downloads. A case JSON contains client information if you filled it in — store and delete it securely.</li>
       <li><strong>Print:</strong> the Print button calls your browser's own print dialog. It does not send anything to us.</li>
     </ul>
 
     <h2>What leaves your device</h2>
-    <p><strong>Nothing you type.</strong> The page sends a Content-Security-Policy with <code>connect-src 'none'</code>, which blocks fetch, XMLHttpRequest, beacons and WebSocket connections from the page. All scripts (including pdf-lib) and styles are served from this site itself; there are no external fonts, CDNs, analytics or ads.</p>
+    <p><strong>Nothing you type.</strong> The page sends a Content-Security-Policy whose <code>connect-src</code> allows only <code>https://api.gumroad.com</code> — used only when you click <strong>Activate license</strong> (or when an activated license is re-checked once every 7 days) to verify a Pro license key with Gumroad's license API; only the license key and SuperbillOrbit's product ID are sent. All other fetch, XMLHttpRequest, beacon and WebSocket connections are blocked. All scripts (including pdf-lib) and styles are served from this site itself; there are no external fonts, CDNs, analytics or ads. Pro licenses are sold by Gumroad, which processes the purchase under its own privacy policy.</p>
     <p>The site is hosted as static files on GitHub Pages. When your browser loads the page, GitHub (the hosting provider) receives the standard HTTP request information any web host sees — such as IP address, user agent and the requested file path. That is a feature of static web hosting and does not include the contents of the form, which never leaves your browser. After the page has loaded, the tool works without a network connection.</p>
 
     <h2 id="local-storage">Local storage and how to remove it</h2>
     <ul>
       <li><code>superbillorbit_provider_v1</code> — removed by the <em>Remove saved</em> button on the main page, or by clearing site data for this site in your browser settings.</li>
       <li><code>superbillorbit_presets_v1</code> — removed by the × next to each preset, or by clearing site data.</li>
+      <li><code>superbillorbit_pro_profiles_v1</code>, <code>superbillorbit_pro_brand_v1</code> — removed from the Pro tools section or by clearing site data.</li>
+      <li><code>superbillorbit_pro_license</code> — removed by <em>Deactivate this browser</em> in the Pro modal, or by clearing site data.</li>
       <li>No cookies are set. No session or device identifiers are created.</li>
     </ul>
 
