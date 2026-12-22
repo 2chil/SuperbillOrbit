@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://2chil.github.io/SuperbillOrbit/sitemap.xml
+Sitemap: https://runlocaltools.com/SuperbillOrbit/sitemap.xml
