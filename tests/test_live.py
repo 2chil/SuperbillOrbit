@@ -101,6 +101,10 @@ def raw_get(url):
 
 def live_static_checks():
     st, loc = raw_head(GH_LEGACY)
+    if loc and (loc or "").rstrip() != BASE.rstrip():
+        st1, loc1 = raw_head(loc)
+        check("legacy runlocaltools.com/SuperbillOrbit/ → 301", st1 == 301, f"{st1} {loc1}")
+        loc = loc1
     check("2chil.github.io legacy URL → 301 to superbillorbit.runlocaltools.com/", st == 301 and (loc or "").rstrip() == BASE.rstrip(), f"{st} {loc}")
     st2, loc2 = raw_head("http://superbillorbit.runlocaltools.com/")
     check("http → https redirect (Enforce HTTPS)", st2 in (301, 302) and (loc2 or "").startswith("https://superbillorbit.runlocaltools.com/"), f"{st2} {loc2}")
