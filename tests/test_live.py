@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Live E2E test for SuperbillOrbit on GitHub Pages → https://runlocaltools.com/SuperbillOrbit/.
+"""Live E2E test for SuperbillOrbit on GitHub Pages → https://superbillorbit.runlocaltools.com/.
 
 Runs the real UI against the live site in headless Chromium:
-  * 2chil.github.io/SuperbillOrbit/ → 301 → https://runlocaltools.com/SuperbillOrbit/ (and http → https)
+  * 2chil.github.io/SuperbillOrbit/ → 301 → https://superbillorbit.runlocaltools.com/ (and http → https)
   * static pages, robots, sitemap (6 URLs), canonical/OG, CSP meta, 404
   * sample totals, multi-session edit, validation, GFE tab totals + plan length
   * Superbill PDF + GFE PDF downloads re-parsed with PyMuPDF (Letter 612x792, vector text, amounts,
     required GFE notice, no watermark, 0 images)
   * provider profile localStorage, JSON case backup/restore, reset/sample, print CSS
   * mobile 390x844 layout, no overflow, PDF download, subpages
-  * network audit: only GET to runlocaltools.com, no body, no external hosts, zero errors
+  * network audit: only GET to superbillorbit.runlocaltools.com, no body, no external hosts, zero errors
 
 Run:
     FONTCONFIG_FILE=/workspace/work/ocr-tool/tests_dev/fonts.conf \\
@@ -32,8 +32,8 @@ warnings.filterwarnings("ignore")
 import fitz
 from playwright.async_api import async_playwright
 
-BASE = "https://runlocaltools.com/SuperbillOrbit/"
-HOST = "runlocaltools.com"
+BASE = "https://superbillorbit.runlocaltools.com/"
+HOST = "superbillorbit.runlocaltools.com"
 GH_LEGACY = "https://2chil.github.io/SuperbillOrbit/"
 SITE = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = SITE.parent / "screenshots"
@@ -101,9 +101,9 @@ def raw_get(url):
 
 def live_static_checks():
     st, loc = raw_head(GH_LEGACY)
-    check("2chil.github.io legacy URL → 301 to runlocaltools.com/SuperbillOrbit/", st == 301 and (loc or "").rstrip() == BASE.rstrip(), f"{st} {loc}")
-    st2, loc2 = raw_head("http://runlocaltools.com/SuperbillOrbit/")
-    check("http → https redirect (Enforce HTTPS)", st2 in (301, 302) and (loc2 or "").startswith("https://runlocaltools.com/SuperbillOrbit/"), f"{st2} {loc2}")
+    check("2chil.github.io legacy URL → 301 to superbillorbit.runlocaltools.com/", st == 301 and (loc or "").rstrip() == BASE.rstrip(), f"{st} {loc}")
+    st2, loc2 = raw_head("http://superbillorbit.runlocaltools.com/")
+    check("http → https redirect (Enforce HTTPS)", st2 in (301, 302) and (loc2 or "").startswith("https://superbillorbit.runlocaltools.com/"), f"{st2} {loc2}")
 
     files = ["", "about.html", "faq.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html",
              "robots.txt", "sitemap.xml", "assets/app.js", "assets/data.js", "assets/site.js", "assets/style.css",
@@ -181,7 +181,7 @@ def audit(bucket, label):
     check(f"{label}: requests happened", len(reqs) > 10, f"n={len(reqs)}")
     check(f"{label}: every request is GET", all(r["method"] == "GET" for r in reqs), str(sorted(set(r["method"] for r in reqs))))
     check(f"{label}: no request carried a body", all(not r["body"] for r in reqs), str([r["url"] for r in reqs if r["body"]][:3]))
-    check(f"{label}: only runlocaltools.com contacted", hosts == [HOST], str(hosts))
+    check(f"{label}: only superbillorbit.runlocaltools.com contacted", hosts == [HOST], str(hosts))
     check(f"{label}: no form data in any request URL", not bucket["sensitive"], str(bucket["sensitive"][:3]))
     urls = " ".join(r["url"] for r in reqs)
     check(f"{label}: live pdf-lib served from the site", "assets/vendor/pdf-lib.min.js" in urls)

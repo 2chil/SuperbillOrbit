@@ -2,7 +2,7 @@
 
 **Free, 100% browser-local Superbill + Good Faith Estimate (GFE) generator for US mental health clinicians.**
 
-Live: https://runlocaltools.com/SuperbillOrbit/
+Live: https://superbillorbit.runlocaltools.com/
 
 A solo therapist needs an itemized out-of-network **superbill** for a client and a No Surprises Act **Good Faith Estimate** for a self-pay client. SuperbillOrbit makes both in the browser tab already open on the clinician's own computer — with no account, no subscription, no server, no upload and no analytics or advertising scripts.
 

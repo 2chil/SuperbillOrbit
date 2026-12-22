@@ -49,7 +49,7 @@ OUT = ROOT.parent / "test-output"
 SHOTS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-BASE_CANON = "https://runlocaltools.com/SuperbillOrbit/"
+BASE_CANON = "https://superbillorbit.runlocaltools.com/"
 NOW = dt.datetime.now()
 TODAY = NOW.strftime("%Y-%m-%d")
 YEAR = TODAY[:4]
