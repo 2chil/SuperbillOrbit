@@ -110,7 +110,8 @@ def live_static_checks():
     check("http → https redirect (Enforce HTTPS)", st2 in (301, 302) and (loc2 or "").startswith("https://superbillorbit.runlocaltools.com/"), f"{st2} {loc2}")
 
     files = ["", "about.html", "faq.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html",
-             "robots.txt", "sitemap.xml", "assets/app.js", "assets/data.js", "assets/site.js", "assets/style.css",
+             "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html",
+             "robots.txt", "sitemap.xml", "assets/app.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js", "assets/style.css",
              "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     texts = {}
     for f in files:
@@ -120,7 +121,10 @@ def live_static_checks():
     idx = texts[""].decode("utf-8")
     check("live canonical = BASE", f'<link rel="canonical" href="{BASE}"' in idx)
     check("live og:url = BASE + og:image", f'<meta property="og:url" content="{BASE}"' in idx and f"{BASE}assets/og-image.png" in idx)
-    check("live index CSP connect-src https://api.gumroad.com", "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com" in idx)
+    check("live index CSP allows Gumroad + minimal GA4 connect-src and gtm script-src",
+          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
+          and "script-src 'self' https://www.googletagmanager.com" in idx)
+    check("live index GA4 init + consent assets", 'src="assets/ga-init.js"' in idx and 'src="assets/consent.js"' in idx)
     check("live index JSON-LD WebApplication + FAQPage", '"WebApplication"' in idx and '"FAQPage"' in idx)
     check("live index disclaimers + privacy strip", "Not legal or medical billing advice or HIPAA compliance certification" in idx and "Your client's PHI stays on this device" in idx)
     check("live index has hub + 8 sibling links", all(s in idx for s in ["https://runlocaltools.com/", "https://snipbg.runlocaltools.com/", "https://invoorbit.runlocaltools.com/", "https://upscalenest.runlocaltools.com/"]))
@@ -131,7 +135,7 @@ def live_static_checks():
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("live sitemap has 6 URLs under BASE", len(locs) == 6 and all(u.startswith(BASE) for u in locs), str(locs))
+    check("live sitemap has 8 URLs under BASE", len(locs) == 8 and all(u.startswith(BASE) for u in locs), str(locs))
     for u in locs:
         code, _ = raw_get(u)
         check(f"sitemap URL 200: {u.replace(BASE, '/')}", code == 200, str(code))
@@ -179,19 +183,24 @@ def has_all(ctext, needles):
     return (not missing), missing
 
 
+def _is_ga_host(h):
+    return (not h) or h == HOST or h.endswith("googletagmanager.com") or h.endswith("google-analytics.com") or h == "analytics.google.com"
+
+
 def audit(bucket, label):
     reqs = bucket["requests"]
     hosts = sorted(set(urlparse(r["url"]).hostname or "" for r in reqs))
+    ga_failed = [f for f in bucket["failed"] if not _is_ga_host(urlparse(f.split(" ", 1)[-1]).hostname or "")]
     check(f"{label}: requests happened", len(reqs) > 10, f"n={len(reqs)}")
     check(f"{label}: every request is GET", all(r["method"] == "GET" for r in reqs), str(sorted(set(r["method"] for r in reqs))))
     check(f"{label}: no request carried a body", all(not r["body"] for r in reqs), str([r["url"] for r in reqs if r["body"]][:3]))
-    check(f"{label}: only superbillorbit.runlocaltools.com contacted", hosts == [HOST], str(hosts))
+    check(f"{label}: only superbillorbit.runlocaltools.com + GA4 contacted", all(_is_ga_host(h) for h in hosts), str(hosts))
     check(f"{label}: no form data in any request URL", not bucket["sensitive"], str(bucket["sensitive"][:3]))
     urls = " ".join(r["url"] for r in reqs)
     check(f"{label}: live pdf-lib served from the site", "assets/vendor/pdf-lib.min.js" in urls)
     check(f"{label}: zero page errors", not bucket["page_errors"], str(bucket["page_errors"][:2]))
     check(f"{label}: zero console errors", not bucket["console_errors"], str(bucket["console_errors"][:2]))
-    check(f"{label}: zero failed requests", not bucket["failed"], str(bucket["failed"][:2]))
+    check(f"{label}: zero failed requests (non-GA)", not ga_failed, str(bucket["failed"][:2]))
 
 
 async def desktop_flow(browser):
@@ -202,6 +211,9 @@ async def desktop_flow(browser):
     await page.wait_for_timeout(500)
     check("live title mentions SuperbillOrbit", "SuperbillOrbit" in (await page.title()))
     check("live no localStorage on first load", (await page.evaluate("localStorage.length")) == 0)
+    dl0 = await page.evaluate("window.dataLayer.map(a => [a[0], a[1], a[2] || {}])")
+    check("live Consent Mode v2 dataLayer[0] default denied + banner",
+          bool(dl0) and dl0[0][0] == "consent" and dl0[0][1] == "default" and dl0[0][2].get("analytics_storage") == "denied" and await page.is_visible("#cookie-banner"), str(dl0[:1]))
     check("live no cookies", (await page.evaluate("document.cookie")) == "")
     check("live CSP blocks fetch()", await page.evaluate("fetch('/').then(() => 'allowed').catch(() => 'blocked')") == "blocked")
     t = await sb_totals(page)

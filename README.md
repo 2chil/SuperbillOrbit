@@ -4,7 +4,7 @@
 
 Live: https://superbillorbit.runlocaltools.com/
 
-A solo therapist needs an itemized out-of-network **superbill** for a client and a No Surprises Act **Good Faith Estimate** for a self-pay client. SuperbillOrbit makes both in the browser tab already open on the clinician's own computer — with no account, no subscription, no server, no upload and no analytics or advertising scripts.
+A solo therapist needs an itemized out-of-network **superbill** for a client and a No Surprises Act **Good Faith Estimate** for a self-pay client. SuperbillOrbit makes both in the browser tab already open on the clinician's own computer — with no account, no subscription, no server, no upload and no advertising scripts. Optional Google Analytics 4 is off by default and runs only after the visitor accepts cookies.
 
 ## Features
 
@@ -15,13 +15,13 @@ A solo therapist needs an itemized out-of-network **superbill** for a client and
 - **Pro ($19 one-time)** — Gumroad https://2chil.gumroad.com/l/superbillorbit-pro · product ID `qBs_UcXkTxqDeP_aEx24pA==` · `assets/pro.js` (`window.SuperbillPro`): unlimited saved profiles/presets, monthly batch ZIP (one superbill PDF per client), clinic logo and custom footer. Storage keys `superbillorbit_pro_license`, `superbillorbit_pro_profiles_v1`, `superbillorbit_pro_brand_v1`.
 - **Local case JSON backup** — download / restore a case file you keep on your device. Client details are never saved automatically.
 - **Letter-size vector PDF** — built in the browser with pdf-lib; no watermark, no brand in the document body; printable HTML view (print CSS outputs only the document).
-- **Static pages** — generator, FAQ (16 Q&As), about, privacy policy, superbill template guide, Good Faith Estimate guide, 404, robots.txt, sitemap.xml.
+- **Static pages** — generator, FAQ, about, privacy policy, superbill template guide, Good Faith Estimate guide, mental health superbill template, No Surprises Act GFE template, 404, robots.txt, sitemap.xml (8 URLs).
 
 ## Privacy architecture
 
-- Static site only — no backend, no API calls, no cookies, no analytics, no ads, no external fonts or CDNs.
-- Content-Security-Policy: `connect-src 'none'` on every page except `index.html`, whose `connect-src https://api.gumroad.com` allows only the Pro license verification request; `script-src 'self'`, `img-src 'self' data: blob:`.
-- Client details live in tab memory only. The two optional localStorage keys are `superbillorbit_provider_v1` and `superbillorbit_presets_v1`.
+- Static site only — no backend, no API calls, no ads, no external fonts or CDNs. Optional Google Analytics 4 (`G-42EZ5HK28S`) runs under Consent Mode v2: `analytics_storage` denied by default, cookie banner + footer Cookie settings (`superbillorbit_consent`), and after Accept only anonymous page views and button events (`pdf_export`, `pro_gate_click`, `pro_buy_click`, `pro_activate`) — never PHI, client details, codes or fees.
+- Content-Security-Policy: `script-src 'self' https://www.googletagmanager.com` (GA init in same-origin `assets/ga-init.js`, no inline script); `connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com` on every page; `img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com`; `object-src 'none'; base-uri 'self'; form-action 'none'`.
+- Client details live in tab memory only. The optional localStorage keys are `superbillorbit_provider_v1`, `superbillorbit_presets_v1`, the cookie choice `superbillorbit_consent`, and (with Pro) `superbillorbit_pro_profiles_v1`, `superbillorbit_pro_brand_v1`, `superbillorbit_pro_license`.
 - pdf-lib 1.17.1 (MIT) is served from `assets/vendor/pdf-lib.min.js`.
 
 Verify it yourself: open DevTools → Network, fill the form and download a PDF. Only files from this site are requested; no request carries form data.
@@ -33,11 +33,14 @@ index.html                     Generator UI + landing + JSON-LD
 faq.html, about.html, privacy.html
 superbill-template.html        Long-tail guide
 good-faith-estimate-generator.html
+mental-health-superbill-template.html / no-surprises-act-gfe-template.html
 404.html, robots.txt, sitemap.xml, .nojekyll
 assets/style.css               Dark teal theme + white Letter paper preview + print CSS
 assets/app.js                  State, calculations, checks, preview, PDF generation
 assets/data.js                 CPT presets, POS codes, state license titles, ICD-10 subset, GFE notice
 assets/site.js                 Mobile nav helper for static pages
+assets/ga-init.js              GA4 + Consent Mode v2 init (same-origin script for the strict CSP)
+assets/consent.js              Cookie consent banner
 assets/favicon.svg, og-image.png
 assets/vendor/pdf-lib.min.js   pdf-lib 1.17.1 (MIT)
 tests/e2e.py                   Local end-to-end test (Playwright + PyMuPDF)

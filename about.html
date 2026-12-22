@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>About — SuperbillOrbit Local Superbill &amp; GFE Generator</title>
-<meta name="description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<meta name="description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload; client PHI stays in your browser. Optional Google Analytics 4 only after consent." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/about.html" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#061012" />
 <meta property="og:site_name" content="SuperbillOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="About — SuperbillOrbit Local Superbill &amp; GFE Generator" />
-<meta property="og:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<meta property="og:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload; client PHI stays in your browser. Optional Google Analytics 4 only after consent." />
 <meta property="og:url" content="https://superbillorbit.runlocaltools.com/about.html" />
 <meta property="og:image" content="https://superbillorbit.runlocaltools.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="About — SuperbillOrbit Local Superbill &amp; GFE Generator" />
-<meta name="twitter:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload, no account, no tracking." />
+<meta name="twitter:description" content="About SuperbillOrbit: a free, 100% browser-local superbill and Good Faith Estimate generator for US mental health clinicians. No upload; client PHI stays in your browser. Optional Google Analytics 4 only after consent." />
 <meta name="twitter:image" content="https://superbillorbit.runlocaltools.com/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -65,7 +66,7 @@
     </ul>
 
     <h2>How it stays private</h2>
-    <p>There is no backend. All text, numbers, totals and PDFs are processed in the tab you have open. Nothing is sent to a server, and there is no analytics or advertising script. The page's Content-Security-Policy blocks fetch/XHR connections. Only two optional localStorage keys are ever written (a provider profile and session presets), and only when you click Save. Client data stays in memory until the tab closes, unless you export a JSON backup yourself. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
+    <p>There is no backend. All text, numbers, totals and PDFs are processed in the tab you have open. Nothing you type is sent to a server. There is no advertising script. With your consent, Google Analytics 4 counts anonymous page views and button clicks only — never client or clinical details; the Content-Security-Policy blocks every other connection. Only two optional localStorage keys are ever written (a provider profile and session presets), and only when you click Save. Client data stays in memory until the tab closes, unless you export a JSON backup yourself. Read the <a href="privacy.html">privacy policy</a> for the details.</p>
 
     <h2>Honest limits</h2>
     <ul>
@@ -112,5 +113,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

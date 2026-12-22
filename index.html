@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://api.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>SuperbillOrbit — Free Superbill &amp; Good Faith Estimate Generator (100% Local, No Upload)</title>
-<meta name="description" content="Create a superbill and Good Faith Estimate (GFE) in your browser. Built for US mental health clinicians — no upload, no account, no tracking." />
+<meta name="description" content="Create a superbill and Good Faith Estimate (GFE) in your browser. Built for US mental health clinicians — no upload, no account; optional analytics only after consent." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#061012" />
 <meta property="og:site_name" content="SuperbillOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="SuperbillOrbit — Free Local Superbill &amp; Good Faith Estimate Generator" />
-<meta property="og:description" content="Make a clean superbill and No Surprises Act Good Faith Estimate in your browser. No upload, no account, no tracking — client PHI stays on your device." />
+<meta property="og:description" content="Make a clean superbill and No Surprises Act Good Faith Estimate in your browser. No upload, no account — client PHI stays on your device; optional analytics only after consent." />
 <meta property="og:url" content="https://superbillorbit.runlocaltools.com/" />
 <meta property="og:image" content="https://superbillorbit.runlocaltools.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -54,7 +55,7 @@
         "Printable document view",
         "Local provider profile and session preset storage (explicit only); client details are volatile unless you export a local JSON backup",
         "Pro ($19 one-time): unlimited saved provider profiles and session presets, monthly batch ZIP (one superbill PDF per client), clinic logo and custom footer",
-        "100% browser-local processing: no account, no upload, no tracking or analytics scripts"
+        "100% browser-local processing: no account, no upload, no tracking scripts; optional Google Analytics 4 only after consent"
       ]
     },
     {
@@ -64,7 +65,7 @@
         {
           "@type": "Question",
           "name": "Does SuperbillOrbit upload client information?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. There is no server, no account, no upload, and no analytics or advertising script. You can confirm it in your browser's DevTools Network panel — only files from this site are requested." }
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs inside your browser tab. There is no server, no account, no upload and no advertising script. With your consent, Google Analytics 4 counts anonymous page views and button clicks — never client or clinical details. In DevTools → Network, before consent only this site's files are requested." }
         },
         {
           "@type": "Question",
@@ -123,11 +124,11 @@
     <div class="container">
       <span class="eyebrow"><span class="dot"></span>For US mental health clinicians · Out-of-network &amp; self-pay</span>
       <h1>Superbills and Good Faith Estimates that <span class="grad">never leave your browser</span>.</h1>
-      <p class="lead">Make a clean, itemized <strong>superbill</strong> for out-of-network reimbursement and a No Surprises Act <strong>Good Faith Estimate (GFE)</strong> for self-pay clients — with CPT &amp; ICD-10 fields, automatic totals, claim checks, and a Letter-size vector PDF. No account, no subscription, no upload, no tracking scripts.</p>
+      <p class="lead">Make a clean, itemized <strong>superbill</strong> for out-of-network reimbursement and a No Surprises Act <strong>Good Faith Estimate (GFE)</strong> for self-pay clients — with CPT &amp; ICD-10 fields, automatic totals, claim checks, and a Letter-size vector PDF. No account, no subscription, no upload, and analytics only if you accept.</p>
       <div class="trust-row">
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>100% client-side</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>0 uploads · 0 servers</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>0 analytics &amp; ad scripts</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>0 ad scripts · analytics only on consent</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>No watermark</span>
       </div>
       <div class="privacy-strip" style="margin-top:14px;">
@@ -420,7 +421,7 @@
         <div class="card">
           <span class="flag" aria-hidden="true">🔒</span>
           <h3>PHI stays local</h3>
-          <p>No upload, no server, no cloud storage, no analytics or advertising script. Verify it yourself: open DevTools → Network and watch only local files load.</p>
+          <p>No upload, no server, no cloud storage, no advertising script. Google Analytics 4 is off by default and active only after you press Accept. Verify it yourself: open DevTools → Network — before consent only this site's files load.</p>
         </div>
         <div class="card">
           <span class="flag" aria-hidden="true">🧾</span>
@@ -473,12 +474,24 @@
       <p class="section-kicker">Common questions</p>
       <h2 class="section-title">Quick answers</h2>
       <div class="faq-mini">
-        <div class="qa"><h3>Does SuperbillOrbit upload client information?</h3><p>No. Everything runs inside your browser tab. There is no server, no account, no upload and no analytics script — open DevTools → Network to confirm only this site's files load.</p></div>
+        <div class="qa"><h3>Does SuperbillOrbit upload client information?</h3><p>No. Everything runs inside your browser tab. There is no server, no account, no upload and no advertising script. Analytics is off by default; open DevTools → Network before consent to see only this site's files load.</p></div>
         <div class="qa"><h3>Is SuperbillOrbit HIPAA compliant?</h3><p>It is a local document generator, not a covered entity, and we do not sign BAAs or claim HIPAA certification. No data is received or stored; your device security and access controls remain your responsibility.</p></div>
         <div class="qa"><h3>What goes on a superbill?</h3><p>Provider name, NPI, tax ID and license; client name, DOB, insurance carrier and member ID; and each session's date, CPT code, modifier, place of service, ICD-10 diagnosis, charge and amount paid. The balance is calculated for you.</p></div>
         <div class="qa"><h3>Who needs a Good Faith Estimate?</h3><p>Uninsured and self-pay clients. Usually a written GFE is required when care is scheduled at least 3 business days ahead or when the client asks, and a bill $400 above it can be disputed.</p></div>
       </div>
       <p style="margin-top:18px"><a class="btn-secondary btn-sm" href="faq.html">Read the full FAQ →</a> &nbsp; <a class="btn-secondary btn-sm" href="superbill-template.html">Superbill template guide</a> &nbsp; <a class="btn-secondary btn-sm" href="good-faith-estimate-generator.html">Good Faith Estimate guide</a></p>
+    </div>
+  </section>
+  <!-- ============ Guides ============ -->
+  <section class="section container" id="guides">
+    <div class="container-narrow" style="padding:0">
+      <h2>Superbill &amp; GFE guides</h2>
+      <ul>
+        <li><strong><a href="mental-health-superbill-template.html">Mental health superbill template</a></strong> — fields, CPT codes, telehealth modifiers and ICD-10 tips for therapists and counselors.</li>
+        <li><strong><a href="no-surprises-act-gfe-template.html">No Surprises Act GFE template</a></strong> — what a Good Faith Estimate must include, timing rules and the $400 dispute right.</li>
+        <li><strong><a href="superbill-template.html">Superbill template guide</a></strong> — the general out-of-network superbill checklist.</li>
+        <li><strong><a href="good-faith-estimate-generator.html">Good Faith Estimate generator</a></strong> — who needs a GFE and how to build one in your browser.</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -555,5 +568,6 @@
 <script src="assets/data.js"></script>
 <script src="assets/pro.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>Good Faith Estimate (GFE) Generator for Therapists — No Surprises Act | SuperbillOrbit</title>
 <meta name="description" content="Free Good Faith Estimate generator for therapists and self-pay clients: expected services, sessions, fees, total cost and the standard No Surprises Act notice. 100% local, no upload." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/good-faith-estimate-generator.html" />
@@ -125,7 +126,7 @@
       <li>Fill your provider profile and the client's details, then add each expected service with CPT, number of sessions, unit fee and frequency.</li>
       <li>Check the live total and the GFE checks, then download the PDF or print. The required notice is already included.</li>
     </ol>
-    <p>The tool runs 100% in your browser: no upload, no account, no tracking scripts. Client details are not saved automatically.</p>
+    <p>The tool runs 100% in your browser: no upload, no account. With your consent, Google Analytics 4 counts anonymous page views and button clicks only. Client details are not saved automatically.</p>
 
     <h2>Good Faith Estimate FAQ</h2>
         <div class="qa-block"><h3>Who must receive a Good Faith Estimate?</h3><p>People who are uninsured or who choose not to use insurance for their care. Providers generally must give a written Good Faith Estimate of expected charges when care is scheduled at least 3 business days in advance, or when the client asks. Emergency care is excluded.</p></div>
@@ -164,5 +165,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

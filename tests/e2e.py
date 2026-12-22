@@ -104,19 +104,24 @@ def attach_audit(page, bucket):
     page.on("requestfailed", lambda r: bucket["failed"].append(f"{r.method} {r.url}"))
 
 
+def _is_ga_host(h):
+    return (not h) or h in ("127.0.0.1", "localhost") or h.endswith("googletagmanager.com") or h.endswith("google-analytics.com") or h == "analytics.google.com"
+
+
 def audit_bucket(bucket, label, allowed_hosts=("127.0.0.1", "localhost")):
     reqs = bucket["requests"]
     hosts = sorted(set(urlparse(r["url"]).hostname or "" for r in reqs))
+    ga_failed = ([f for f in bucket["failed"] if not _is_ga_host(urlparse(f.split(" ", 1)[-1]).hostname or "")])
     check(f"{label}: requests happened", len(reqs) > 15, f"n={len(reqs)}")
     check(f"{label}: every request is GET", all(r["method"] == "GET" for r in reqs), str(sorted(set(r["method"] for r in reqs))))
     check(f"{label}: no request carried a body", all(not r["body"] for r in reqs), str([r["url"] for r in reqs if r["body"]][:3]))
-    check(f"{label}: only local hosts contacted", set(hosts) <= set(allowed_hosts), str(hosts))
+    check(f"{label}: only local hosts + GA4 endpoints contacted", all(h in allowed_hosts or _is_ga_host(h) for h in hosts), str(hosts))
     check(f"{label}: no form data in any request URL", not bucket["sensitive"], str(bucket["sensitive"][:3]))
     urls = " ".join(r["url"] for r in reqs)
     check(f"{label}: pdf-lib served locally", "vendor/pdf-lib.min.js" in urls)
     check(f"{label}: zero page errors", not bucket["page_errors"], str(bucket["page_errors"][:2]))
     check(f"{label}: zero console errors", not bucket["console_errors"], str(bucket["console_errors"][:2]))
-    check(f"{label}: zero failed requests", not bucket["failed"], str(bucket["failed"][:2]))
+    check(f"{label}: zero failed requests (non-GA)", not ga_failed, str(bucket["failed"][:2]))
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -142,8 +147,9 @@ def http_get(url):
 # ------------------------------------------------------------------ static
 def static_checks(base):
     files = ["index.html", "about.html", "faq.html", "privacy.html", "superbill-template.html",
-             "good-faith-estimate-generator.html", "404.html", "robots.txt", "sitemap.xml", ".nojekyll",
-             "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/pro.js", "assets/data.js", "assets/site.js",
+             "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html",
+             "404.html", "robots.txt", "sitemap.xml", ".nojekyll",
+             "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/pro.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js",
              "assets/style.css", "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     texts = {}
     for f in files:
@@ -163,19 +169,20 @@ def static_checks(base):
     check("WebApplication free offer $0", webapp["offers"][0]["price"] == "0" and webapp["offers"][0]["priceCurrency"] == "USD")
     faqld = [x for x in graph if x.get("@type") == "FAQPage"][0]
     check("index FAQ JSON-LD ≥ 5 Q&A", len(faqld["mainEntity"]) >= 5, str(len(faqld["mainEntity"])))
-    check("index has CSP meta with connect-src https://api.gumroad.com and default-src 'self'",
-          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com" in idx and "default-src 'self'" in idx)
+    check("index has CSP meta with minimal GA4 + Gumroad connect-src and script-src gtm",
+          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
+          and "script-src 'self' https://www.googletagmanager.com" in idx and "default-src 'self'" in idx and "unsafe-inline'" not in idx.split("style-src")[0].split("script-src")[1])
     ext_re = re.compile(r'<script[^>]+\bsrc="https?://|<link[^>]+rel="(?:stylesheet|preload|preconnect|dns-prefetch|modulepreload|icon)"[^>]+href="https?://')
     check("index has no external script/link resource", not ext_re.search(idx))
     check("index has required disclaimers", "Not legal or medical billing advice or HIPAA compliance certification" in idx
           and "Verify codes and No Surprises Act requirements independently" in idx)
-    check("index mentions 100% client-side / 0 uploads / no analytics", "100% client-side" in idx and "0 uploads" in idx and "0 analytics" in idx)
+    check("index mentions 100% client-side / 0 uploads / 0 ad scripts + consent-only analytics", "100% client-side" in idx and "0 uploads" in idx and "0 ad scripts" in idx and "analytics only on consent" in idx)
     check("index has Superbill + GFE tabs", 'id="tabSuperbill"' in idx and 'id="tabGfe"' in idx)
     check("index has Pro live ($19 + Gumroad + license modal)", "$19" in idx and "https://2chil.gumroad.com/l/superbillorbit-pro" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx and "Not on sale yet" not in idx)
-    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html"]))
+    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html"]))
 
     pages = {"index.html": idx}
-    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "404.html"]:
+    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "404.html"]:
         pages[name] = texts[name].decode("utf-8")
     siblings = ["https://snipbg.runlocaltools.com/", "https://textorbit.runlocaltools.com/", "https://signlane.runlocaltools.com/",
                 "https://saveimageas.runlocaltools.com/", "https://gridtosheet.runlocaltools.com/",
@@ -185,7 +192,8 @@ def static_checks(base):
         ok = ('href="https://runlocaltools.com/"' in h and all(s in h for s in siblings)
               and "Not legal or medical billing advice or HIPAA compliance certification" in h
               and f'<link rel="canonical" href="{BASE_CANON}{rel}"' in h
-              and "Content-Security-Policy" in h and (("connect-src https://api.gumroad.com" in h) if name == "index.html" else ("connect-src 'none'" in h)))
+              and "Content-Security-Policy" in h and ("connect-src https://api.gumroad.com https://www.google-analytics.com" in h)
+              and ("assets/ga-init.js" in h) and ("assets/consent.js" in h))
         check(f"{name}: canonical + CSP + hub + 8 sibling links + disclaimer", ok)
         check(f"{name}: no external script/link resource", not ext_re.search(h))
     faq_html = pages["faq.html"]
@@ -194,7 +202,9 @@ def static_checks(base):
     check("faq.html FAQPage JSON-LD ≥ 15 Q&A", fj.get("@type") == "FAQPage" and len(fj["mainEntity"]) >= 15, str(len(fj["mainEntity"])))
     check("faq.html mentions HIPAA/BAA + $400 + CMS phone", "BAA" in faq_html and "$400" in faq_html and "1-800-985-3059" in faq_html)
     priv = pages["privacy.html"]
-    check("privacy explains no upload / no analytics / no cookies", "does not collect, transmit, or store" in priv and "no cookies" in priv.lower() and "analytics" in priv.lower())
+    check("privacy explains no upload + consent GA4 (Consent Mode v2, G-42EZ5HK28S, superbillorbit_consent, CSP allowlist)",
+          "does not collect, transmit, or store" in priv and 'id="cookies"' in priv and "Consent Mode v2" in priv
+          and "G-42EZ5HK28S" in priv and "superbillorbit_consent" in priv and "https://*.google-analytics.com" in priv)
     check("privacy documents localStorage keys", "superbillorbit_provider_v1" in priv and "superbillorbit_presets_v1" in priv)
     check("privacy states HIPAA not a covered entity / no BAA", "not a covered entity" in priv and "BAA" in priv and "not a HIPAA compliance certification" in priv)
     check("privacy mentions GitHub Pages hosting logs", "GitHub Pages" in priv)
@@ -207,8 +217,8 @@ def static_checks(base):
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap has 6 URLs under GitHub Pages base", len(locs) == 6 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
-    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html"]))
+    check("sitemap has 8 URLs under GitHub Pages base", len(locs) == 8 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
+    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html"]))
     robots = texts["robots.txt"].decode()
     check("robots.txt allows all + sitemap", "User-agent: *" in robots and f"Sitemap: {BASE_CANON}sitemap.xml" in robots)
     try:
@@ -284,7 +294,10 @@ async def desktop_flow(browser, base):
     await page.wait_for_timeout(400)
 
     check("title mentions SuperbillOrbit", "SuperbillOrbit" in (await page.title()))
-    check("no analytics dataLayer", await page.evaluate("typeof window.dataLayer === 'undefined'"))
+    dl0 = await page.evaluate("window.dataLayer.map(a => [a[0], a[1], a[2] || {}])")
+    check("Consent Mode v2 dataLayer[0] default denied", bool(dl0) and dl0[0][0] == "consent" and dl0[0][1] == "default"
+          and all(dl0[0][2].get(k) == "denied" for k in ("ad_storage", "ad_user_data", "ad_personalization", "analytics_storage")), str(dl0[:1]))
+    check("gtag config G-42EZ5HK28S + consent banner visible", any(r[0] == "config" and r[1] == "G-42EZ5HK28S" for r in dl0) and await page.is_visible("#cookie-banner"))
     check("no cookies set", (await page.evaluate("document.cookie")) == "")
     check("no localStorage on first load", (await page.evaluate("localStorage.length")) == 0)
     check("no sessionStorage entries", (await page.evaluate("sessionStorage.length")) == 0)

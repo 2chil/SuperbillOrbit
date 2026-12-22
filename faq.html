@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>FAQ — SuperbillOrbit Local Superbill &amp; Good Faith Estimate Generator</title>
 <meta name="description" content="Answers about SuperbillOrbit: privacy, HIPAA and BAAs, superbill fields, Good Faith Estimate rules, CPT and ICD-10 notes, the $400 dispute right, Pro and browser storage." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/faq.html" />
@@ -41,7 +42,7 @@
       "name": "Does SuperbillOrbit upload or store my client's information?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no analytics and no advertising script. Client details live only in the tab's memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser's localStorage only when you explicitly press Save."
+        "text": "No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no advertising script. With your consent, Google Analytics 4 counts anonymous page views and button clicks only — never client or clinical details. Client details live only in the tab's memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser's localStorage only when you explicitly press Save."
       }
     },
     {
@@ -145,7 +146,7 @@
       "name": "Do you use cookies, analytics or advertising?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. There are no cookies, no web beacons, no Google Analytics, no advertising scripts and no third-party requests. Fonts use the system font stack and pdf-lib is served from this site itself."
+        "text": "No. SuperbillOrbit sets no cookies of its own and loads no advertising or tracking pixels. With your consent, Google Analytics 4 (G-42EZ5HK28S) counts page views and anonymous button clicks — Consent Mode v2 keeps analytics storage denied until you press Accept — and never receives a client name, diagnosis code, fee or any other value you type. Fonts use the system font stack and pdf-lib is served from this site itself; change your choice anytime with the Cookie settings link in the footer."
       }
     },
     {
@@ -186,7 +187,7 @@
 <h1>Frequently asked questions</h1>
     <p class="doc-lead">Everything about SuperbillOrbit's privacy model, the documents it makes, and what the No Surprises Act Good Faith Estimate includes. Also see the <a href="privacy.html">privacy policy</a> and <a href="about.html">about page</a>.</p>
     <div class="qa-block"><h2>Is SuperbillOrbit really free?</h2><p>Yes. The free generator is fully functional: unlimited superbills and Good Faith Estimates, clean Letter-size vector PDFs with no watermark, no account and no upload. An optional one-time $19 Pro license adds unlimited saved provider profiles and session presets (free: 1 profile and 3 presets), a monthly batch ZIP with one superbill PDF per client, a clinic logo and a custom footer line. Buy it on Gumroad at <a href="https://2chil.gumroad.com/l/superbillorbit-pro" target="_blank" rel="noopener">2chil.gumroad.com/l/superbillorbit-pro</a>; open the Pro section and click “Already bought? Activate license”.</p></div>
-    <div class="qa-block"><h2>Does SuperbillOrbit upload or store my client&#x27;s information?</h2><p>No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no analytics and no advertising script. Client details live only in the tab&#x27;s memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser&#x27;s localStorage only when you explicitly press Save.</p></div>
+    <div class="qa-block"><h2>Does SuperbillOrbit upload or store my client&#x27;s information?</h2><p>No. Everything — typing, totals and PDF creation — happens in your browser tab. There is no server, no account, no cloud sync, no advertising script. With your consent, Google Analytics 4 counts anonymous page views and button clicks only — never client or clinical details. Client details live only in the tab&#x27;s memory, so closing the tab clears them. A case JSON backup is a file you choose to download yourself. A provider profile and session presets stay in this browser&#x27;s localStorage only when you explicitly press Save.</p></div>
     <div class="qa-block"><h2>Is SuperbillOrbit HIPAA compliant? Do you sign a BAA?</h2><p>SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not sign business associate agreements (BAAs). Because the tool receives, transmits and stores no data, there is no client PHI sent anywhere. We do not claim HIPAA compliance certification. Keeping your device, browser profile and downloaded files secure remains your responsibility under HIPAA.</p></div>
     <div class="qa-block"><h2>How can I verify that nothing is uploaded?</h2><p>Open your browser DevTools (F12) → Network, fill in the form and download a PDF: only files from this site are requested, and no request contains your form data. The page sends a Content-Security-Policy whose connect-src allows only Gumroad’s license API (https://api.gumroad.com) — used only when you click Activate license to verify a Pro key; all other fetch, XHR and beacon connections stay blocked. After the page has loaded you can disconnect from the internet and the tool still works.</p></div>
     <div class="qa-block"><h2>What should an out-of-network superbill include?</h2><p>Provider name, credentials, NPI, tax ID/EIN, license and contact details; client name, date of birth, insurance carrier, member ID and group number if any; and for every session the date of service, CPT code, modifier, place of service, ICD-10 diagnosis code, charge, amount paid and balance. The tool calculates totals and the balance and flags common gaps.</p></div>
@@ -199,7 +200,7 @@
     <div class="qa-block"><h2>Does it work on a phone or offline?</h2><p>Yes. The layout is responsive with an Edit / Preview switch on small screens. All libraries and data are bundled locally, so after the page loads no network connection is needed. PDF download and printing work in modern mobile browsers.</p></div>
     <div class="qa-block"><h2>What is SuperbillOrbit Pro and how much does it cost?</h2><p>SuperbillOrbit Pro is an optional one-time $19 lifetime license: unlimited saved provider profiles and session presets, a monthly batch ZIP with one superbill PDF per client from a local list, a clinic logo, custom footer / letterhead text, and priority email support. The free tool stays free. Buy on Gumroad at <a href="https://2chil.gumroad.com/l/superbillorbit-pro" target="_blank" rel="noopener">2chil.gumroad.com/l/superbillorbit-pro</a>, open the Pro section and click “Already bought? Activate license”. The key is verified with Gumroad’s license API only when you activate.</p></div>
     <div class="qa-block"><h2>What does the browser store on this device?</h2><p>Only two optional localStorage keys, and only after you press Save: superbillorbit_provider_v1 (the provider profile) and superbillorbit_presets_v1 (up to 3 session presets on the free plan). Client names, dates of birth, member IDs, diagnoses and session details are never written to localStorage. Remove the saved profile with the Remove saved button; clearing site data in your browser removes both keys.</p></div>
-    <div class="qa-block"><h2>Do you use cookies, analytics or advertising?</h2><p>No. There are no cookies, no web beacons, no Google Analytics, no advertising scripts and no third-party requests. Fonts use the system font stack and pdf-lib is served from this site itself.</p></div>
+    <div class="qa-block"><h2>Do you use cookies, analytics or advertising?</h2><p>No. SuperbillOrbit sets no cookies of its own and loads no advertising or tracking pixels. With your consent, Google Analytics 4 (G-42EZ5HK28S) counts page views and anonymous button clicks — Consent Mode v2 keeps analytics storage denied until you press Accept — and never receives a client name, diagnosis code, fee or any other value you type. Fonts use the system font stack and pdf-lib is served from this site itself; change your choice anytime with the Cookie settings link in the footer.</p></div>
     <div class="qa-block"><h2>What are the limits and disclaimers?</h2><p>SuperbillOrbit is not legal or medical billing advice and is not a HIPAA compliance certification. Verify codes, payer requirements and No Surprises Act requirements independently. It does not submit claims, does not contact insurers, does not sign BAAs and does not guarantee reimbursement. You and your practice remain responsible for the accuracy of every document you give a client.</p></div>
     <p style="margin-top:26px"><a class="btn-primary" href="index.html#tool">Make a superbill or GFE</a></p>
   </div>
@@ -233,5 +234,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

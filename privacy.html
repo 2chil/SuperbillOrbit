@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<script src="assets/ga-init.js"></script>
 <title>Privacy Policy — SuperbillOrbit</title>
-<meta name="description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<meta name="description" content="SuperbillOrbit privacy policy: no account, no upload; client PHI never leaves your browser. Optional Google Analytics 4 only after you accept cookies. localStorage keys, CSP and HIPAA disclaimers." />
 <link rel="canonical" href="https://superbillorbit.runlocaltools.com/privacy.html" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#061012" />
 <meta property="og:site_name" content="SuperbillOrbit" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy Policy — SuperbillOrbit" />
-<meta property="og:description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<meta property="og:description" content="SuperbillOrbit privacy policy: no account, no upload; client PHI never leaves your browser. Optional Google Analytics 4 only after consent. HIPAA disclaimers." />
 <meta property="og:url" content="https://superbillorbit.runlocaltools.com/privacy.html" />
 <meta property="og:image" content="https://superbillorbit.runlocaltools.com/assets/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy Policy — SuperbillOrbit" />
-<meta name="twitter:description" content="SuperbillOrbit privacy policy: no account, no upload, no analytics, no cookies. What stays in your browser, what localStorage keys exist, and HIPAA disclaimers." />
+<meta name="twitter:description" content="SuperbillOrbit privacy policy: no account, no upload; client PHI never leaves your browser. Optional Google Analytics 4 only after consent. HIPAA disclaimers." />
 <meta name="twitter:image" content="https://superbillorbit.runlocaltools.com/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -51,7 +52,7 @@
     <p class="doc-lead">Effective date: December 23, 2026. SuperbillOrbit is a static, browser-only document tool. This page explains exactly what happens to the information you type.</p>
 
     <div class="card" id="data" style="margin-top:20px">
-      <strong>The short version:</strong> SuperbillOrbit does not collect, transmit, or store the information you enter. There is no account, no analytics, no cookie, no advertising script and no third-party request. Everything you type stays in the browser tab on your device.
+      <strong>The short version:</strong> SuperbillOrbit does not collect, transmit, or store the information you enter. There is no account and no advertising. Client names, dates of birth, sessions, diagnosis codes, fees and GFE details stay in the browser tab on your device and are never sent — not even to analytics. With your consent we use Google Analytics 4 for anonymous page views and button clicks only; analytics storage is denied by default and nothing is measured until you press Accept (see <a href="#cookies">Cookies, analytics and Consent Mode v2</a>).
     </div>
 
     <h2>What stays on your device</h2>
@@ -63,7 +64,7 @@
     </ul>
 
     <h2>What leaves your device</h2>
-    <p><strong>Nothing you type.</strong> The page sends a Content-Security-Policy whose <code>connect-src</code> allows only <code>https://api.gumroad.com</code> — used only when you click <strong>Activate license</strong> (or when an activated license is re-checked once every 7 days) to verify a Pro license key with Gumroad's license API; only the license key and SuperbillOrbit's product ID are sent. All other fetch, XMLHttpRequest, beacon and WebSocket connections are blocked. All scripts (including pdf-lib) and styles are served from this site itself; there are no external fonts, CDNs, analytics or ads. Pro licenses are sold by Gumroad, which processes the purchase under its own privacy policy.</p>
+    <p><strong>Nothing you type.</strong> The page sends a Content-Security-Policy whose <code>connect-src</code> allows only Gumroad's license API (<code>https://api.gumroad.com</code>) and, if you accept analytics cookies, Google Analytics 4 (<code>https://www.google-analytics.com</code>, <code>https://*.google-analytics.com</code>, <code>https://analytics.google.com</code>, <code>https://www.googletagmanager.com</code>). Gumroad is contacted only when you click <strong>Activate license</strong> (or when an activated license is re-checked once every 7 days) to verify a Pro license key; only the license key and SuperbillOrbit's product ID are sent. The Google tag loads only after you press <strong>Accept</strong> and receives only anonymous page-view and button-click events described below — never a client name, date of birth, session, diagnosis code, fee or any other value you type. All other fetch, XMLHttpRequest, beacon and WebSocket connections are blocked; all scripts (including pdf-lib) not related to consented analytics, and all styles, are served from this site itself. There are no external fonts, CDNs or ads. Pro licenses are sold by Gumroad, which processes the purchase under its own privacy policy.</p>
     <p>The site is hosted as static files on GitHub Pages. When your browser loads the page, GitHub (the hosting provider) receives the standard HTTP request information any web host sees — such as IP address, user agent and the requested file path. That is a feature of static web hosting and does not include the contents of the form, which never leaves your browser. After the page has loaded, the tool works without a network connection.</p>
 
     <h2 id="local-storage">Local storage and how to remove it</h2>
@@ -72,14 +73,18 @@
       <li><code>superbillorbit_presets_v1</code> — removed by the × next to each preset, or by clearing site data.</li>
       <li><code>superbillorbit_pro_profiles_v1</code>, <code>superbillorbit_pro_brand_v1</code> — removed from the Pro tools section or by clearing site data.</li>
       <li><code>superbillorbit_pro_license</code> — removed by <em>Deactivate this browser</em> in the Pro modal, or by clearing site data.</li>
-      <li>No cookies are set. No session or device identifiers are created.</li>
+      <li><code>superbillorbit_consent</code> — your cookie choice (<code>granted</code> / <code>denied</code>), removed with the browser's site-data controls.</li>
+      <li>No cookies are set by SuperbillOrbit itself. Google Analytics cookies are set only after you accept the consent banner. No session or device identifiers are created for the tool.</li>
     </ul>
 
-    <h2 id="cookies">Cookies, analytics and advertising</h2>
-    <p>SuperbillOrbit uses <strong>no cookies</strong>, <strong>no web analytics</strong> (no Google Analytics, no pixel), and <strong>no advertising scripts</strong>. There is no consent banner because there is nothing to consent to. We cannot see who uses the tool or what documents are made.</p>
+    <h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+    <p>SuperbillOrbit uses <strong>Google Analytics 4</strong> (measurement ID <code>G-42EZ5HK28S</code>) only to understand how many people visit the pages and which buttons are used — never to see what a clinician types. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). The Google tag loads in cookieless consent-denied mode: until you press <strong>Accept</strong> in the cookie banner, no analytics cookies are stored and no persistent identifiers are used for you.</p>
+    <p>If you accept, Google Analytics sets first-party cookies (<code>_ga</code>, <code>_ga_*</code>) and records page views and a small set of anonymous events — <code>pdf_export</code>, <code>pro_gate_click</code>, <code>pro_buy_click</code> and <code>pro_activate</code> — with non-sensitive parameters such as the document kind (<code>superbill</code> or <code>gfe</code>), the Pro feature name and the activation result. <strong>No protected health information (PHI) is ever sent to Google:</strong> client names, dates of birth, contact details, session dates, CPT or ICD-10 codes, charges, fees, provider details and license keys are never included in any analytics event, and the Google tag cannot read the form fields. This keeps the analytics feature outside the scope of PHI that SuperbillOrbit handles.</p>
+    <p>The Content-Security-Policy restricts the page to the minimum list of endpoints needed for this: <code>script-src 'self' https://www.googletagmanager.com</code> and <code>connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com</code>. There are no advertising scripts and no pixels.</p>
+    <p>Your choice is stored in your browser's <code>localStorage</code> under <code>superbillorbit_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
 
     <h2 id="hipaa">HIPAA and professional responsibilities</h2>
-    <p>SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not enter into a business associate agreement (BAA). This policy is not a HIPAA compliance certification. Because the tool does not receive, transmit or store PHI, nothing is sent to us; still, you remain responsible for your own HIPAA safeguards — for example using a trusted, locked device and browser profile, avoiding shared computers, and storing downloaded PDFs and JSON backups securely.</p>
+    <p>SuperbillOrbit is a document generator, not a covered entity or business associate, and it does not enter into a business associate agreement (BAA). This policy is not a HIPAA compliance certification. Because the tool does not receive, transmit or store PHI — and the optional analytics described above sends only anonymous page and button events, never client or clinical data — nothing about your clients reaches us or Google; still, you remain responsible for your own HIPAA safeguards — for example using a trusted, locked device and browser profile, avoiding shared computers, and storing downloaded PDFs and JSON backups securely.</p>
 
     <h2 id="backup">Backups and third parties</h2>
     <p>Case JSON files and PDFs are created locally by your browser. If you later choose to send them by email, upload them to a portal, or store them in a cloud drive, that is a separate action taken by you with your own provider and its privacy terms. SuperbillOrbit has no integration with any of them.</p>
@@ -88,7 +93,7 @@
     <p>The tool is intended for licensed and practicing clinicians and their administrative work. It does not knowingly collect personal information from anyone, including children.</p>
 
     <h2>Changes</h2>
-    <p>If this policy changes, the new version will be posted on this page with an updated effective date. Because the tool collects no data, any future change that would add collection would be announced here before it took effect.</p>
+    <p>If this policy changes, the new version will be posted on this page with an updated effective date. Any future change that would add collection would be announced here before it took effect, and analytics remain optional and off by default.</p>
 
     <h2 id="contact">Contact</h2>
     <p>SuperbillOrbit is provided by the RunLocalTools project. For questions, use the contact details on <a href="https://runlocaltools.com/">runlocaltools.com</a>. Please do not send client health information by email.</p>
@@ -125,5 +130,6 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

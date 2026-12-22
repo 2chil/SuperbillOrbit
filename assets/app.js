@@ -1,11 +1,20 @@
 /* SuperbillOrbit — 100% browser-local Superbill + Good Faith Estimate generator.
-   No network calls. No analytics. Client details are held in memory only. */
+   No upload. Google Analytics 4 runs only after consent. Client details are held in memory only. */
 (function () {
   "use strict";
 
   var D = window.SB_DATA;
   var LS_PROVIDER = "superbillorbit_provider_v1";
   var LS_PRESETS = "superbillorbit_presets_v1";
+  /* GA4 event helper — Consent Mode v2 default is set in <head>; gtag drops
+   * storage (cookieless) until the visitor accepts in the consent banner. */
+  function track(name, params) {
+    try {
+      if (typeof window.rltTrack === 'function') window.rltTrack(name, params || {});
+      else if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    } catch (e) { /* analytics must never break the tool */ }
+  }
+
   var MAX_FREE_PRESETS = 3;
   var MAX_PRO_PRESETS = 200;
   var PRO_PROFILES_KEY = "superbillorbit_pro_profiles_v1";
@@ -739,6 +748,7 @@
     if (!cpt) { toast("Add a CPT code to the row before saving a preset.", true); return; }
     if (!isPro() && ui.presets.length >= MAX_FREE_PRESETS) {
       toast("Free saves up to " + MAX_FREE_PRESETS + " presets. Unlock Pro for unlimited presets.", true);
+      track("pro_gate_click", { feature: "presets" });
       return;
     }
     var preset = { cpt: cpt, modifier: String(item.modifier || "").trim(), pos: String(item.pos || "11"), charge: String(item.charge == null ? "" : item.charge) };
@@ -1356,6 +1366,7 @@
       var bytes = await buildSuperbillPdf();
       var name = "superbill-" + safeName(state.superbill.number || todayISO()) + ".pdf";
       downloadBlob(new Blob([bytes], { type: "application/pdf" }), name);
+      track("pdf_export", { kind: "superbill", pro: isPro() });
       toast("Superbill PDF downloaded: " + name);
     } catch (e) {
       console.error(e);
@@ -1372,6 +1383,7 @@
       var bytes = await buildGfePdf();
       var name = "good-faith-estimate-" + safeName(state.gfe.number || todayISO()) + ".pdf";
       downloadBlob(new Blob([bytes], { type: "application/pdf" }), name);
+      track("pdf_export", { kind: "gfe", pro: isPro() });
       toast("GFE PDF downloaded: " + name);
     } catch (e) {
       console.error(e);
@@ -1532,7 +1544,7 @@
   }
   function setProLogoFromFile(file) {
     if (!file) return;
-    if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+    if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); track("pro_gate_click", { feature: "logo" }); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
     if (!/^image\/(png|jpeg)$/i.test(file.type) || file.size > 1024 * 1024) { toast("Use a PNG or JPG logo under 1 MB.", true); return; }
     var reader = new FileReader();
     reader.onload = function () {
@@ -1559,7 +1571,7 @@
     toast("Clinic logo removed.");
   }
   function saveProFooter() {
-    if (!isPro()) { toast("Custom footer is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+    if (!isPro()) { toast("Custom footer is a Pro feature. Activate a license to use it.", true); track("pro_gate_click", { feature: "custom_footer" }); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
     var fi = $("#proFooterInput");
     var text = fi ? String(fi.value || "").trim().slice(0, 120) : "";
     var b = proBrand();
@@ -1596,6 +1608,7 @@
     var list = readProfiles();
     if (!isPro() && list.length >= 1) {
       toast("Free saves 1 profile slot. Unlock Pro for unlimited saved provider profiles.", true);
+      track("pro_gate_click", { feature: "provider_profiles" });
       if (window.SuperbillPro) window.SuperbillPro.openModal();
       return;
     }
@@ -1644,6 +1657,7 @@
   async function buildBatchZip() {
     if (!isPro()) {
       toast("Monthly batch ZIP is a Pro feature. Activate a license to use it.", true);
+      track("pro_gate_click", { feature: "batch_zip" });
       if (window.SuperbillPro) window.SuperbillPro.openModal();
       return;
     }
@@ -1683,6 +1697,7 @@
       entries.push({ name: "batch-manifest.txt", data: new TextEncoder().encode(manifest.join("\n")) });
       var zipBytes = await buildZip(entries);
       downloadBlob(new Blob([zipBytes], { type: "application/zip" }), "superbillorbit-batch.zip");
+      track("pdf_export", { kind: "batch_zip", pro: true });
       toast("Batch ZIP downloaded — " + groups.length + " client superbill" + (groups.length === 1 ? "" : "s") + ".");
     } catch (err) {
       console.error(err);
@@ -1970,7 +1985,7 @@
       else if (t.getAttribute("data-prof-del")) deleteProfileFromLibrary(t.getAttribute("data-prof-del"));
     });
     if ($("#proLogoBtn")) $("#proLogoBtn").addEventListener("click", function () {
-      if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
+      if (!isPro()) { toast("Clinic logo is a Pro feature. Activate a license to use it.", true); track("pro_gate_click", { feature: "logo" }); if (window.SuperbillPro) window.SuperbillPro.openModal(); return; }
       $("#proLogoInput").click();
     });
     if ($("#proLogoInput")) $("#proLogoInput").addEventListener("change", function (e) {
