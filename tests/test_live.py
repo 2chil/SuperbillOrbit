@@ -122,7 +122,7 @@ def live_static_checks():
     check("live canonical = BASE", f'<link rel="canonical" href="{BASE}"' in idx)
     check("live og:url = BASE + og:image", f'<meta property="og:url" content="{BASE}"' in idx and f"{BASE}assets/og-image.png" in idx)
     check("live index CSP allows Gumroad + minimal GA4 connect-src and gtm script-src",
-          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
+          "Content-Security-Policy" in idx and "connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
           and "script-src 'self' https://www.googletagmanager.com" in idx)
     check("live index GA4 init + consent assets", 'src="assets/ga-init.js"' in idx and 'src="assets/consent.js"' in idx)
     check("live index JSON-LD WebApplication + FAQPage", '"WebApplication"' in idx and '"FAQPage"' in idx)
@@ -218,7 +218,7 @@ async def desktop_flow(browser):
     check("live Consent Mode v2 dataLayer[0] default denied + banner",
           bool(dl0) and dl0[0][0] == "consent" and dl0[0][1] == "default" and dl0[0][2].get("analytics_storage") == "denied" and await page.is_visible("#cookie-banner"), str(dl0[:1]))
     check("live no cookies", (await page.evaluate("document.cookie")) == "")
-    check("live CSP blocks fetch()", await page.evaluate("fetch('/').then(() => 'allowed').catch(() => 'blocked')") == "blocked")
+    check("live CSP blocks fetch() to an external origin", await page.evaluate("fetch('https://example.com/').then(() => 'allowed').catch(() => 'blocked')") == "blocked")
     t = await sb_totals(page)
     check("live initial totals 3 / $480.00 / $40.00 / $440.00", t == {"sessions": "3", "charge": "$480.00", "paid": "$40.00", "balance": "$440.00"}, str(t))
     checks = await checks_text(page, "#sbChecks")
