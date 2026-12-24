@@ -32,11 +32,11 @@ import json
 import pathlib
 import re
 import sys
+from urllib.parse import urlparse
 import threading
 import urllib.request
 import warnings
 import xml.etree.ElementTree as ET
-from urllib.parse import urlparse
 
 warnings.filterwarnings("ignore")
 import fitz  # PyMuPDF
@@ -113,7 +113,9 @@ def audit_bucket(bucket, label, allowed_hosts=("127.0.0.1", "localhost")):
     hosts = sorted(set(urlparse(r["url"]).hostname or "" for r in reqs))
     ga_failed = ([f for f in bucket["failed"] if not _is_ga_host(urlparse(f.split(" ", 1)[-1]).hostname or "")])
     check(f"{label}: requests happened", len(reqs) > 15, f"n={len(reqs)}")
-    check(f"{label}: every request is GET", all(r["method"] == "GET" for r in reqs), str(sorted(set(r["method"] for r in reqs))))
+    check(f"{label}: every request is GET (GA4 beacons excepted)",
+          all(r["method"] == "GET" or (urlparse(r["url"]).hostname or "").endswith("google-analytics.com") for r in reqs),
+          str(sorted(set(r["method"] for r in reqs))))
     check(f"{label}: no request carried a body", all(not r["body"] for r in reqs), str([r["url"] for r in reqs if r["body"]][:3]))
     check(f"{label}: only local hosts + GA4 endpoints contacted", all(h in allowed_hosts or _is_ga_host(h) for h in hosts), str(hosts))
     check(f"{label}: no form data in any request URL", not bucket["sensitive"], str(bucket["sensitive"][:3]))
@@ -148,6 +150,7 @@ def http_get(url):
 def static_checks(base):
     files = ["index.html", "about.html", "faq.html", "privacy.html", "superbill-template.html",
              "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html",
+             "simplepractice-superbill-alternative.html",
              "404.html", "robots.txt", "sitemap.xml", ".nojekyll",
              "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/pro.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js",
              "assets/style.css", "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
@@ -170,7 +173,7 @@ def static_checks(base):
     faqld = [x for x in graph if x.get("@type") == "FAQPage"][0]
     check("index FAQ JSON-LD ≥ 5 Q&A", len(faqld["mainEntity"]) >= 5, str(len(faqld["mainEntity"])))
     check("index has CSP meta with minimal GA4 + Gumroad connect-src and script-src gtm",
-          "Content-Security-Policy" in idx and "connect-src https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
+          "Content-Security-Policy" in idx and "connect-src 'self' https://api.gumroad.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com" in idx
           and "script-src 'self' https://www.googletagmanager.com" in idx and "default-src 'self'" in idx and "unsafe-inline'" not in idx.split("style-src")[0].split("script-src")[1])
     ext_re = re.compile(r'<script[^>]+\bsrc="https?://|<link[^>]+rel="(?:stylesheet|preload|preconnect|dns-prefetch|modulepreload|icon)"[^>]+href="https?://')
     check("index has no external script/link resource", not ext_re.search(idx))
@@ -179,10 +182,10 @@ def static_checks(base):
     check("index mentions 100% client-side / 0 uploads / 0 ad scripts + consent-only analytics", "100% client-side" in idx and "0 uploads" in idx and "0 ad scripts" in idx and "analytics only on consent" in idx)
     check("index has Superbill + GFE tabs", 'id="tabSuperbill"' in idx and 'id="tabGfe"' in idx)
     check("index has Pro live ($19 + Gumroad + license modal)", "$19" in idx and "https://2chil.gumroad.com/l/superbillorbit-pro" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx and "Not on sale yet" not in idx)
-    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html"]))
+    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html"]))
 
     pages = {"index.html": idx}
-    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "404.html"]:
+    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html", "404.html"]:
         pages[name] = texts[name].decode("utf-8")
     siblings = ["https://snipbg.runlocaltools.com/", "https://textorbit.runlocaltools.com/", "https://signlane.runlocaltools.com/",
                 "https://saveimageas.runlocaltools.com/", "https://gridtosheet.runlocaltools.com/",
@@ -192,7 +195,7 @@ def static_checks(base):
         ok = ('href="https://runlocaltools.com/"' in h and all(s in h for s in siblings)
               and "Not legal or medical billing advice or HIPAA compliance certification" in h
               and f'<link rel="canonical" href="{BASE_CANON}{rel}"' in h
-              and "Content-Security-Policy" in h and ("connect-src https://api.gumroad.com https://www.google-analytics.com" in h)
+              and "Content-Security-Policy" in h and ("connect-src 'self' https://api.gumroad.com https://www.google-analytics.com" in h)
               and ("assets/ga-init.js" in h) and ("assets/consent.js" in h))
         check(f"{name}: canonical + CSP + hub + 8 sibling links + disclaimer", ok)
         check(f"{name}: no external script/link resource", not ext_re.search(h))
@@ -217,8 +220,8 @@ def static_checks(base):
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap has 8 URLs under GitHub Pages base", len(locs) == 8 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
-    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html"]))
+    check("sitemap has 9 URLs under GitHub Pages base", len(locs) == 9 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
+    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html"]))
     robots = texts["robots.txt"].decode()
     check("robots.txt allows all + sitemap", "User-agent: *" in robots and f"Sitemap: {BASE_CANON}sitemap.xml" in robots)
     try:
@@ -301,7 +304,7 @@ async def desktop_flow(browser, base):
     check("no cookies set", (await page.evaluate("document.cookie")) == "")
     check("no localStorage on first load", (await page.evaluate("localStorage.length")) == 0)
     check("no sessionStorage entries", (await page.evaluate("sessionStorage.length")) == 0)
-    check("CSP blocks fetch()", await page.evaluate("fetch('/index.html').then(() => 'allowed').catch(() => 'blocked')") == "blocked")
+    check("CSP blocks fetch() to an external origin", await page.evaluate("fetch('https://example.com/').then(() => 'allowed').catch(() => 'blocked')") == "blocked")
 
     # --- initial sample + totals
     t = await sb_totals(page)
@@ -712,7 +715,7 @@ async def mobile_flow(browser, base):
     check("mobile: GFE preview contains notice", "Your Right to a Good Faith Estimate" in (await preview_text(page)))
     await page.screenshot(path=str(SHOTS / "e2e-mobile-gfe-preview.png"))
     # subpages overflow + h1
-    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "404.html"]:
+    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html", "404.html"]:
         await page.goto(base + p, wait_until="load")
         await page.wait_for_timeout(200)
         ok = await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")

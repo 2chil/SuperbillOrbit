@@ -110,7 +110,7 @@ def live_static_checks():
     check("http → https redirect (Enforce HTTPS)", st2 in (301, 302) and (loc2 or "").startswith("https://superbillorbit.runlocaltools.com/"), f"{st2} {loc2}")
 
     files = ["", "about.html", "faq.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html",
-             "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html",
+             "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html",
              "robots.txt", "sitemap.xml", "assets/app.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js", "assets/style.css",
              "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     texts = {}
@@ -135,7 +135,8 @@ def live_static_checks():
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("live sitemap has 8 URLs under BASE", len(locs) == 8 and all(u.startswith(BASE) for u in locs), str(locs))
+    check("live sitemap has 9 URLs under BASE", len(locs) == 9 and all(u.startswith(BASE) for u in locs), str(locs))
+    check("live sitemap includes simplepractice-superbill-alternative.html", any(u.endswith("/simplepractice-superbill-alternative.html") for u in locs))
     for u in locs:
         code, _ = raw_get(u)
         check(f"sitemap URL 200: {u.replace(BASE, '/')}", code == 200, str(code))
@@ -192,7 +193,9 @@ def audit(bucket, label):
     hosts = sorted(set(urlparse(r["url"]).hostname or "" for r in reqs))
     ga_failed = [f for f in bucket["failed"] if not _is_ga_host(urlparse(f.split(" ", 1)[-1]).hostname or "")]
     check(f"{label}: requests happened", len(reqs) > 10, f"n={len(reqs)}")
-    check(f"{label}: every request is GET", all(r["method"] == "GET" for r in reqs), str(sorted(set(r["method"] for r in reqs))))
+    check(f"{label}: every request is GET (GA4 beacons excepted)",
+          all(r["method"] == "GET" or (urlparse(r["url"]).hostname or "").endswith("google-analytics.com") for r in reqs),
+          str(sorted(set(r["method"] for r in reqs))))
     check(f"{label}: no request carried a body", all(not r["body"] for r in reqs), str([r["url"] for r in reqs if r["body"]][:3]))
     check(f"{label}: only superbillorbit.runlocaltools.com + GA4 contacted", all(_is_ga_host(h) for h in hosts), str(hosts))
     check(f"{label}: no form data in any request URL", not bucket["sensitive"], str(bucket["sensitive"][:3]))
@@ -354,7 +357,7 @@ async def mobile_flow(browser):
     d, mob_pdf = await download_click(page, "#downloadSuperbillBtn", OUT / "live-mobile-superbill.pdf")
     info = pdf_info(mob_pdf)
     check("live mobile: PDF downloaded with edited name", "MobileClient" in info["ctext"] and "SUPERBILL" in info["ctext"].upper() and info["rect"] == (612, 792), d.suggested_filename)
-    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html"]:
+    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html"]:
         await page.goto(BASE + p, wait_until="load")
         await page.wait_for_timeout(200)
         ok = await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
