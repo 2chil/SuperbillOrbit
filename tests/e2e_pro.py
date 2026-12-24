@@ -117,7 +117,7 @@ async def main():
     check("static: pro.js PRODUCT_ID matches Gumroad", f"'{PRODUCT_ID}'" in projs)
     check("static: pro.js PRODUCT_URL", f"'{PRODUCT_URL}'" in projs)
     check("static: Gumroad verify endpoint", "https://api.gumroad.com/v2/licenses/verify" in projs)
-    check("static: CSP connect-src allows Gumroad only", 'connect-src https://api.gumroad.com' in idx)
+    check("static: CSP connect-src allows same-origin + Gumroad license API", "connect-src 'self' https://api.gumroad.com https://www.google-analytics.com" in idx)
     check("static: JSON-LD paid offer $19", '"price": "19"' in idx and PRODUCT_URL in idx)
     check("static: no 'not on sale' left in index", "Not on sale yet" not in idx and "planned" not in idx.lower())
     check("static: pro.js before app.js", idx.index('src="assets/pro.js"') < idx.index('src="assets/app.js"'))

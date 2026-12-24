@@ -89,7 +89,7 @@ async def main():
     check("live: pro.js PRODUCT_ID == Gumroad product ID", f"'{PRODUCT_ID}'" in projs)
     check("live: pro.js PRODUCT_URL", f"'{GUMROAD_URL}'" in projs)
     check("live: index Buy + modal", "Buy SuperbillOrbit Pro — $19" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx)
-    check("live: index CSP allows Gumroad license API only", "connect-src https://api.gumroad.com" in idx)
+    check("live: index CSP allows same-origin + Gumroad license API", "connect-src 'self' https://api.gumroad.com https://www.google-analytics.com" in idx)
     check("live: index JSON-LD paid offer", '"price": "19"' in idx and GUMROAD_URL in idx)
     c3, ghtml = http_get(GUMROAD_URL)
     check("gumroad: product page 200", c3 == 200, str(c3))
