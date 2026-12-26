@@ -15,7 +15,7 @@ A solo therapist needs an itemized out-of-network **superbill** for a client and
 - **Pro ($19 one-time)** — Gumroad https://2chil.gumroad.com/l/superbillorbit-pro · product ID `qBs_UcXkTxqDeP_aEx24pA==` · `assets/pro.js` (`window.SuperbillPro`): unlimited saved profiles/presets, monthly batch ZIP (one superbill PDF per client), clinic logo and custom footer. Storage keys `superbillorbit_pro_license`, `superbillorbit_pro_profiles_v1`, `superbillorbit_pro_brand_v1`.
 - **Local case JSON backup** — download / restore a case file you keep on your device. Client details are never saved automatically.
 - **Letter-size vector PDF** — built in the browser with pdf-lib; no watermark, no brand in the document body; printable HTML view (print CSS outputs only the document).
-- **Static pages** — generator, FAQ, about, privacy policy, superbill template guide, Good Faith Estimate guide, mental health superbill template, No Surprises Act GFE template, SimplePractice superbill alternative, 404, robots.txt, sitemap.xml (9 URLs).
+- **Static pages** — generator, FAQ, about, privacy policy, superbill template guide, Good Faith Estimate guide, mental health superbill template, No Surprises Act GFE template, SimplePractice superbill alternative, SimplePractice alternative, 404, robots.txt, sitemap.xml (10 URLs).
 
 ## Privacy architecture
 
@@ -33,6 +33,7 @@ index.html                     Generator UI + landing + JSON-LD
 faq.html, about.html, privacy.html
 superbill-template.html        Long-tail guide
 simplepractice-superbill-alternative.html  SimplePractice superbill alternative (pSEO comparison)
+simplepractice-alternative.html  SimplePractice alternative (pSEO comparison)
 good-faith-estimate-generator.html
 mental-health-superbill-template.html / no-surprises-act-gfe-template.html
 404.html, robots.txt, sitemap.xml, .nojekyll

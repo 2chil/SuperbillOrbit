@@ -111,6 +111,7 @@ def live_static_checks():
 
     files = ["", "about.html", "faq.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html",
              "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html",
+             "simplepractice-alternative.html",
              "robots.txt", "sitemap.xml", "assets/app.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js", "assets/style.css",
              "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
     texts = {}
@@ -135,8 +136,10 @@ def live_static_checks():
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("live sitemap has 9 URLs under BASE", len(locs) == 9 and all(u.startswith(BASE) for u in locs), str(locs))
-    check("live sitemap includes simplepractice-superbill-alternative.html", any(u.endswith("/simplepractice-superbill-alternative.html") for u in locs))
+    check("live sitemap has 10 URLs under BASE", len(locs) == 10 and all(u.startswith(BASE) for u in locs), str(locs))
+    check("live sitemap includes simplepractice-superbill-alternative.html + simplepractice-alternative.html", any(u.endswith("/simplepractice-superbill-alternative.html") for u in locs) and any(u.endswith("/simplepractice-alternative.html") for u in locs))
+    alt = texts["simplepractice-alternative.html"].decode("utf-8")
+    check("live alt page: canonical + title length 55-62 + 6-question FAQPage + 2 pro-cta + Gumroad x2", '<link rel="canonical" href="https://superbillorbit.runlocaltools.com/simplepractice-alternative.html"' in alt and 55 <= len(re.search(r"<title>(.*?)</title>", alt, re.S).group(1)) <= 62 and alt.count('"@type": "Question"') == 6 and alt.count('class="pro-cta"') == 2 and alt.count("https://2chil.gumroad.com/l/superbillorbit-pro") == 2)
     for u in locs:
         code, _ = raw_get(u)
         check(f"sitemap URL 200: {u.replace(BASE, '/')}", code == 200, str(code))
@@ -357,7 +360,7 @@ async def mobile_flow(browser):
     d, mob_pdf = await download_click(page, "#downloadSuperbillBtn", OUT / "live-mobile-superbill.pdf")
     info = pdf_info(mob_pdf)
     check("live mobile: PDF downloaded with edited name", "MobileClient" in info["ctext"] and "SUPERBILL" in info["ctext"].upper() and info["rect"] == (612, 792), d.suggested_filename)
-    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html"]:
+    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html", "simplepractice-alternative.html"]:
         await page.goto(BASE + p, wait_until="load")
         await page.wait_for_timeout(200)
         ok = await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")

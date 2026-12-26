@@ -27,6 +27,7 @@ Run:
 import asyncio
 import datetime as dt
 import functools
+import html
 import http.server
 import json
 import pathlib
@@ -150,7 +151,7 @@ def http_get(url):
 def static_checks(base):
     files = ["index.html", "about.html", "faq.html", "privacy.html", "superbill-template.html",
              "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html",
-             "simplepractice-superbill-alternative.html",
+             "simplepractice-superbill-alternative.html", "simplepractice-alternative.html",
              "404.html", "robots.txt", "sitemap.xml", ".nojekyll",
              "THIRD_PARTY_LICENSES.md", "README.md", "assets/app.js", "assets/pro.js", "assets/data.js", "assets/site.js", "assets/ga-init.js", "assets/consent.js",
              "assets/style.css", "assets/favicon.svg", "assets/og-image.png", "assets/vendor/pdf-lib.min.js"]
@@ -182,10 +183,10 @@ def static_checks(base):
     check("index mentions 100% client-side / 0 uploads / 0 ad scripts + consent-only analytics", "100% client-side" in idx and "0 uploads" in idx and "0 ad scripts" in idx and "analytics only on consent" in idx)
     check("index has Superbill + GFE tabs", 'id="tabSuperbill"' in idx and 'id="tabGfe"' in idx)
     check("index has Pro live ($19 + Gumroad + license modal)", "$19" in idx and "https://2chil.gumroad.com/l/superbillorbit-pro" in idx and 'id="proModal"' in idx and "Already bought? Activate license" in idx and "Not on sale yet" not in idx)
-    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html"]))
+    check("index links guides", all(f'href="{g}"' in idx for g in ["superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html", "simplepractice-alternative.html"]))
 
     pages = {"index.html": idx}
-    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html", "404.html"]:
+    for name in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html", "simplepractice-alternative.html", "404.html"]:
         pages[name] = texts[name].decode("utf-8")
     siblings = ["https://snipbg.runlocaltools.com/", "https://textorbit.runlocaltools.com/", "https://signlane.runlocaltools.com/",
                 "https://saveimageas.runlocaltools.com/", "https://gridtosheet.runlocaltools.com/",
@@ -220,8 +221,33 @@ def static_checks(base):
     sm = ET.fromstring(texts["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
-    check("sitemap has 9 URLs under GitHub Pages base", len(locs) == 9 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
-    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html"]))
+    check("sitemap has 10 URLs under GitHub Pages base", len(locs) == 10 and all(u.startswith(BASE_CANON) for u in locs), str(locs))
+    check("sitemap includes faq/about/privacy/guides", all(any(u.endswith(p) for u in locs) for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "mental-health-superbill-template.html", "no-surprises-act-gfe-template.html", "simplepractice-superbill-alternative.html", "simplepractice-alternative.html"]))
+
+    # SimplePractice alternative page: SEO lengths, synced OG/Twitter/JSON-LD, 6-question FAQ, two Pro CTAs
+    alt = pages["simplepractice-alternative.html"]
+    at = html.unescape(re.search(r"<title>(.*?)</title>", alt, re.S).group(1))
+    ad = html.unescape(re.search(r'<meta name="description" content="(.*?)"', alt, re.S).group(1))
+    check("sp-alt title 55-62 chars", 55 <= len(at) <= 62, len(at))
+    check("sp-alt description 135-158 chars", 135 <= len(ad) <= 158, len(ad))
+    check("sp-alt og/twitter/JSON-LD synced", f'property="og:title" content="{at}"' in alt and f'name="twitter:title" content="{at}"' in alt and f'property="og:description" content="{ad}"' in alt and f'name="twitter:description" content="{ad}"' in alt)
+    check("sp-alt canonical + og:url", '<link rel="canonical" href="https://superbillorbit.runlocaltools.com/simplepractice-alternative.html"' in alt and '<meta property="og:url" content="https://superbillorbit.runlocaltools.com/simplepractice-alternative.html"' in alt)
+    ab = re.findall(r'<script type="application/ld\+json">(.*?)</script>', alt, re.S)
+    try:
+        ag = json.loads(ab[0])["@graph"]
+        atypes = [g.get("@type") for g in ag]
+        afaq = [g for g in ag if g.get("@type") == "FAQPage"][0]
+        check("sp-alt JSON-LD WebPage+BreadcrumbList+FAQPage 6 Q", atypes.count("WebPage") == 1 and "BreadcrumbList" in atypes and len(afaq["mainEntity"]) == 6, atypes)
+        check("sp-alt JSON-LD name/description synced", ag[0]["name"] == at and ag[0]["description"] == ad)
+        aq = [q["name"] for q in afaq["mainEntity"]]
+        aa = [q["acceptedAnswer"]["text"] for q in afaq["mainEntity"]]
+        check("sp-alt visible FAQ matches JSON-LD (6)", all(q in alt for q in aq) and all(x in alt for x in aa) and alt.count('class="qa-block"') == 6, alt.count('class="qa-block"'))
+    except Exception as e:
+        check("sp-alt JSON-LD parse", False, str(e))
+    check("sp-alt two .pro-cta (Try + Gumroad Buy Pro $19)", alt.count('class="pro-cta"') == 2 and alt.count("https://2chil.gumroad.com/l/superbillorbit-pro") == 2 and "$19 once, no subscription" in alt and 'href="/#tool"' in alt)
+    check("sp-alt SimplePractice pricing facts + honest HIPAA wording", all(x in alt for x in ["$49", "$79", "$99", "30-day free trial", "no free plan", "HITRUST", "not a covered entity", "does not sign BAAs"]))
+    check("sp-alt no-upload + disclaimer wording", "100% in your browser" in alt and "no account" in alt and "no upload" in alt and "Not legal or medical billing advice or HIPAA compliance certification" in alt)
+    check("sp-alt cross-links (index, old SimplePractice page, guides, sitemap)", 'href="simplepractice-alternative.html"' in idx and 'href="simplepractice-alternative.html"' in pages["simplepractice-superbill-alternative.html"] and 'href="simplepractice-superbill-alternative.html"' in alt and 'href="superbill-template.html"' in alt and BASE_CANON + "simplepractice-alternative.html" in locs)
     robots = texts["robots.txt"].decode()
     check("robots.txt allows all + sitemap", "User-agent: *" in robots and f"Sitemap: {BASE_CANON}sitemap.xml" in robots)
     try:
@@ -715,7 +741,7 @@ async def mobile_flow(browser, base):
     check("mobile: GFE preview contains notice", "Your Right to a Good Faith Estimate" in (await preview_text(page)))
     await page.screenshot(path=str(SHOTS / "e2e-mobile-gfe-preview.png"))
     # subpages overflow + h1
-    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html", "404.html"]:
+    for p in ["faq.html", "about.html", "privacy.html", "superbill-template.html", "good-faith-estimate-generator.html", "simplepractice-superbill-alternative.html", "simplepractice-alternative.html", "404.html"]:
         await page.goto(base + p, wait_until="load")
         await page.wait_for_timeout(200)
         ok = await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
